@@ -15,6 +15,7 @@
 ## Local Workstation Toolkit
 - **3D & Rendering:** Blender 5.3.1 (`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` via `--background --python <script.py>`) for procedural 3D hardware/sculpture renders, `.glb` web exports, and turntable animations.
 - **Audio/Video Finishing:** `ffmpeg` (`C:\Users\kumar\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe`) for muxing Web Audio/synthesized audio with Blender renders into YouTube/X-ready MP4s.
+- **Offline Brainstorm & First-Draft Helper (Zero Cloud Tokens):** `offline-agent\.venv\Scripts\python.exe offline-agent\agent.py -p "<prompt>"` (local Ollama `gemma4:e2b`; auto-starts and stops `ollama serve` on exit to free RAM). Best for batch brainstorming angles, first-draft essays/social hooks, and summarizing large local logs.
 - **Runtimes:** Python (`C:\Program Files\PyManager\python.exe`) and Node.js (`C:\Program Files\nodejs\node.exe`).
 
 ## Operating Loop (Every 6-Hour Scheduled Run)
