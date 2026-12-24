@@ -1,0 +1,46 @@
+{
+  "persona": {
+    "name": "Kaelen Vance",
+    "moniker": "The Clockwork Botanist",
+    "location": "Port Townsend, WA",
+    "credo": "Creator, Not Consumer. Put the magic inside the brick."
+  },
+  "issues": [
+    {
+      "id": "2026-12-24-issue-01",
+      "number": 1,
+      "date": "2026-12-24",
+      "title": "Put the Magic Inside the Brick",
+      "artifact": "CHROMATONE-84 Typographic Chiptune Synth",
+      "cover": "drops/2026-12-24-issue-01/cover.jpg",
+      "post": "drops/2026-12-24-issue-01/post.md",
+      "signals": [
+        {
+          "title": "Shellvetica",
+          "url": "https://eieio.games/shellvetica/",
+          "source": "Hacker News (#2, 1158 pts)"
+        },
+        {
+          "title": "ChromaType: Syntax Highlighting Baked into the Font",
+          "url": "https://paulirish.github.io/chromatype/",
+          "source": "Hacker News (#13, 67 pts)"
+        },
+        {
+          "title": "Paged Out Issue #10",
+          "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+          "source": "Hacker News (#19, 253 pts)"
+        },
+        {
+          "title": "Reverse-engineering a tiny 1980s chip that plays Christmas tunes",
+          "url": "http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html",
+          "source": "Hacker News (#22, 191 pts)"
+        },
+        {
+          "title": "NVIDIA/NOCA & google-gemini/demolab",
+          "url": "https://github.com/trending",
+          "source": "GitHub Trending"
+        }
+      ]
+    }
+  ]
+}

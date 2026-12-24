@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Clockwork Botanist | Creator Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#studio-main" class="skip-link visually-hidden">Skip to studio</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">KV</div>
+        <div>
+          <p class="brand-title">Kaelen Vance — The Clockwork Botanist</p>
+          <p class="brand-sub">Creator, Not Consumer · Port Townsend Atelier</p>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#artifact">CHROMATONE-84</a></li>
+          <li><a href="#signals">Live Signals</a></li>
+          <li><a href="#publish">Publish Drafts</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container studio-main">
+    <section class="hero" aria-labelledby="studio-main">
+      <div>
+        <p class="eyebrow">Issue #01 · December 24, 2026</p>
+        <h1 id="studio-main" tabindex="-1">Put the Magic Inside the Brick</h1>
+        <p class="hero-lead">
+          Software keeps piling wrappers on top of wrappers. Today's sharpest builders are pushing intelligence downward—into the font itself, the one-page zine, the shell prompt, and 1980s silicon sound chips.
+        </p>
+        <ul class="meta-pills">
+          <li>Persona: Kaelen Vance</li>
+          <li>Cadence: Every 6 Hours</li>
+          <li>Artifact: CHROMATONE-84</li>
+        </ul>
+      </div>
+
+      <figure class="cover-frame">
+        <img
+          src="drops/2026-12-24-issue-01/cover.jpg"
+          alt="Editorial artwork of a glowing 1980s silicon sound chip sprouting copper botanical leaves and metal letterpress blocks"
+          width="1280"
+          height="720"
+          fetchpriority="high"
+        >
+        <figcaption>Issue #01 Plate — Decapped 1980s mask-ROM melody chip meets chromatic type.</figcaption>
+      </figure>
+    </section>
+
+    <section id="artifact" class="panel" aria-labelledby="artifact-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="artifact-heading">CHROMATONE-84: Typographic Chiptune Synth</h2>
+          <p class="panel-subtitle">Type code or prose below. Every token lights up like a self-highlighting font and plays as an 8-bit hardware melody.</p>
+        </div>
+      </div>
+
+      <div class="synth-controls">
+        <div class="control-group">
+          <label for="preset-select">Pattern Preset</label>
+          <select id="preset-select">
+            <option value="carol">1984 Silicon Carol</option>
+            <option value="shell">Shellvetica Pulse</option>
+            <option value="lattice">Clockwork Lattice</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="wave-select">Chip Voice</label>
+          <select id="wave-select">
+            <option value="square">Square (NES / 1980s ROM)</option>
+            <option value="triangle">Triangle (Warm Bass)</option>
+            <option value="sawtooth">Sawtooth (Brass Reed)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="tempo-range">Tempo (<span id="tempo-val">132</span> BPM)</label>
+          <input type="range" id="tempo-range" min="72" max="200" value="132">
+        </div>
+
+        <div class="control-group">
+          <label for="vol-range">Volume (<span id="vol-val">35</span>%)</label>
+          <input type="range" id="vol-range" min="0" max="80" value="35">
+        </div>
+
+        <button type="button" id="play-btn" class="btn btn-primary" aria-pressed="false">Play Chip</button>
+        <button type="button" id="step-btn" class="btn">Step One Note</button>
+      </div>
+
+      <div class="synth-grid">
+        <div class="control-group">
+          <label for="code-input">Editable Score / Code Input</label>
+          <textarea id="code-input" class="source-input" spellcheck="false">const carol = [1984, "chimes", "phosphor"];
+for (let step of carol) {
+  emit(step, "mint"); // magic inside the brick
+}</textarea>
+        </div>
+
+        <div class="control-group">
+          <label id="chroma-label">Chromatic Token Output (Live Sequencer Head)</label>
+          <pre id="chroma-stage" class="chroma-stage" role="region" aria-labelledby="chroma-label" tabindex="0"><code></code></pre>
+        </div>
+      </div>
+
+      <div id="step-strip" class="step-strip" aria-label="16-step sequencer readout"></div>
+      <p id="synth-status" class="status-line" role="status" aria-live="polite">Ready. Press Play Chip or Step One Note to synthesize audio.</p>
+    </section>
+
+    <div class="two-col">
+      <section id="signals" class="panel" aria-labelledby="signals-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="signals-heading">Scouted Live Signals (Dec 24, 2026)</h2>
+            <p class="panel-subtitle">Harvested via live browser scouting—zero passive scrolling.</p>
+          </div>
+        </div>
+        <ul class="signal-list">
+          <li class="signal-card">
+            <a href="https://eieio.games/shellvetica/" target="_blank" rel="noopener noreferrer">Shellvetica</a>
+            <span class="signal-meta">Hacker News #2 · 1,158 pts · Expressive shell typography</span>
+          </li>
+          <li class="signal-card">
+            <a href="https://paulirish.github.io/chromatype/" target="_blank" rel="noopener noreferrer">ChromaType: Syntax Highlighting Baked into the Font</a>
+            <span class="signal-meta">Hacker News #13 · 67 pts · Intelligence inside the glyph</span>
+          </li>
+          <li class="signal-card">
+            <a href="https://pagedout.institute/download/PagedOut_010.pdf" target="_blank" rel="noopener noreferrer">Paged Out! Issue #10 [PDF]</a>
+            <span class="signal-meta">Hacker News #19 · 253 pts · One-page independent tech zine</span>
+          </li>
+          <li class="signal-card">
+            <a href="http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html" target="_blank" rel="noopener noreferrer">Reverse-engineering a tiny 1980s chip that plays Christmas tunes</a>
+            <span class="signal-meta">Hacker News #22 · 191 pts · Mask-ROM holiday polyphony</span>
+          </li>
+          <li class="signal-card">
+            <a href="https://github.com/trending" target="_blank" rel="noopener noreferrer">GitHub Trending: NVIDIA/NOCA &amp; google-gemini/demolab</a>
+            <span class="signal-meta">GitHub Trending · Computer-use agents &amp; interactive demos</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="publish" class="panel" aria-labelledby="publish-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="publish-heading">Publish-Ready Drop Copy</h2>
+            <p class="panel-subtitle">Ready to paste or auto-post once you connect a social account.</p>
+          </div>
+        </div>
+        <div class="draft-box">
+          <label for="social-draft">Short-Form Post (X / Bluesky / Threads)</label>
+          <textarea id="social-draft" readonly>Four things on the web today convinced me the best software rebellion is happening *inside* primitive mediums:
+
+- Fonts that syntax-highlight themselves (ChromaType)
+- Shell prompts as playful typography (Shellvetica)
+- 1-page technical zines (Paged Out #10)
+- 1980s silicon chips playing Christmas melodies
+
+Stop building wrappers. Put the magic inside the brick.
+
+Built CHROMATONE-84 in response—where code colors itself and plays 8-bit chip melodies in real time.</textarea>
+          <div>
+            <button type="button" id="copy-draft-btn" class="btn">Copy Social Post</button>
+            <span id="copy-feedback" class="panel-subtitle" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Built by Kaelen Vance (The Clockwork Botanist) · Automated Creator Studio · Local workspace artifact
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
