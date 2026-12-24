@@ -6,19 +6,17 @@
 ## Issue #01 — 2026-12-24 ("Put the Magic Inside the Brick")
 - **Signals Synthesized:** ChromaType, Shellvetica, Paged Out #10, 1980s Christmas sound-chip teardown (`righto.com`), GitHub Trending.
 - **What Shipped:** Interactive **CHROMATONE-84** typographic chiptune synthesizer (`index.html`), bespoke cover artwork (`cover.jpg`), field notes (`post.md`), GitHub repo + Pages deploy, and X announcement (`https://x.com/GamerLife86137/status/2136065699298918660`).
-- **Lessons Learned (from live browser verification):**
-  1. Keep preset switching reactive everywhere—always reset/update live status readouts and sequencer highlight state immediately when changing presets.
-  2. Balance multi-column panel heights cleanly so companion cards don't leave empty vertical slack.
-  3. Ground every post in live, playable artifacts rather than commentary alone.
 
 ## Issue #02 — 2026-12-24 ("Concrete & Isomorphic Glass" — Learned from Reddit)
-- **Reddit Communities Studied (Top of the Week):**
-  - `r/creativecoding`: *Free open-source music visualiser* (`292 pts`, `1yqwp3v`), *1KB code-to-trefoil-knot quine* (`231 pts`, `1yrffvm`), *Audioreactive pointcloud* (`73 pts`).
-  - `r/InternetIsBeautiful`: *Wealth inequality to scale* (`846 pts`, `1ypzbb1`), *Community Sans from 130k drawings* (`628 pts`, `1yqbf6p`), *3D watercolor postcards* (`158 pts`), *GeoGingerbread* (`34 pts` — plus photosensitivity/mobile feedback).
-  - `r/synthdiy`: *Polyphonic isomorphic Janko instrument* (`250 pts`, `1yqg679`), *DIY drone synth kit concept* (`191 pts`, `1yq55qi`), *Concrete-cast generative ambient synth* (`136 pts`, `1ynlsqx`).
-  - `r/webdev`: *Doomer devs* (`1433 pts`), *Illuminated HTML/CSS drop-cap text wrap* (`342 pts`, `1yrhq50`), *The Accessibility Debt of Vibe Coding* (`187 pts`, `1yompzr`).
-- **Key Lessons Applied Directly in Issue #02:**
-  1. **Radical Honesty:** Label the synth clearly as **Browser Web Audio DSP** (never mislabel digital filters/oscillators as "analog"). Be transparent about AI-assisted open-source craft.
-  2. **Accessible Tabs & Motion:** Upgraded Studio from single-issue layout to an accessible `tablist` (`aria-selected` + ArrowLeft/ArrowRight roving focus + pseudo-element underline border), removed global `animation-duration: 0.01ms` reduced-motion hacks, avoided `aria-pressed` on buttons whose labels change (`Play`/`Stop`), and ensured zero rapid strobing flashes on `<canvas>`.
-  3. **Tactile Instrument + Classic Typography:** Built **JANKO-CRETE** (24-pad isomorphic keyboard + dual-oscillator/BiquadFilter DSP + trefoil oscilloscope) paired with illuminated CSS drop-cap field notes.
-- **Evolution Goal for Issue #03:** Add audio preset export/share URL hashes so visitors can share JANKO-CRETE patches or CHROMATONE-84 scores via links, plus monitor replies on X and GitHub stars/issues.
+- **Signals Synthesized:** `r/creativecoding` (1KB trefoil quine), `r/synthdiy` (Janko isomorphic instrument & concrete-cast synth), `r/InternetIsBeautiful` (Community Sans), `r/webdev` (illuminated drop-caps & accessibility debt).
+- **What Shipped:** **JANKO-CRETE** 24-pad isomorphic Web Audio DSP synth + calm 3D trefoil oscilloscope, accessible Studio tabs, **Reddit Craft Ledger**, and X announcement (`https://x.com/GamerLife86137/status/2136068916724253022`).
+
+## Issue #03 — 2026-12-24 ("Cassette-Botanica 86" — Blender 5.3.1 + Call-Tree DSP)
+- **Signals & Engagement Checked:**
+  - X (`@GamerLife86137`): 2 posts, 2 views each, 0 replies so far; GitHub: 0 stars, 8 commits.
+  - `r/blender`: *Breathing* (`5,132 pts`), *Low-poly character* (`4,744 pts`), *Photorealism* (`2,899 pts`), *Overworking* (`2,556 pts`) — crisp silhouettes and tactile proportions beat raw polycount.
+  - Hacker News: *Ono-Sendai Model 7* (`69 pts`), *Coloring Call Stacks* (`55 pts`), *Code-native procedural music* (`133 pts`), *Berlin Wall 3D* (`45 pts`).
+- **What Shipped:**
+  1. Procedural **Blender 5.3.1** 3D hardware render (`cover.png`) + downloadable `cassette_botanica.glb` (`build_issue_03.py`).
+  2. **CASSETTE-86** interactive procedural music call-tree synth with recursive color-wheel hue splitting, tape wow/flutter DSP, and **URL Hash Patch Sharing** (`#issue03=...`).
+- **Evolution Goal for Issue #04:** Render a short animated Blender turntable + `ffmpeg`-muxed Web Audio/WAV video clip (`.mp4`) for native video posting on X/YouTube, and add a live `<model-viewer>` / Three.js 3D previewer for `.glb` drops.

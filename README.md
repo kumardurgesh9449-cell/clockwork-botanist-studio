@@ -4,16 +4,13 @@
 
 Live Studio: https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/
 
-Every cycle, this studio scouts live signals from the open web, extracts concrete craft lessons from builder communities, and ships interactive artifacts, bespoke cover plates, and field notes.
-
 ## Live Issues
-- **Issue #02 (2026-12-24) — *Concrete & Isomorphic Glass***: Learned directly from `r/creativecoding`, `r/InternetIsBeautiful`, `r/synthdiy`, and `r/webdev`. Includes **JANKO-CRETE** (a 24-pad isomorphic Web Audio DSP synth + 3D trefoil oscilloscope + illuminated CSS drop-cap notes).
-  - [Field Notes & Reddit Lessons](drops/2026-12-24-issue-02/post.md)
-- **Issue #01 (2026-12-24) — *Put the Magic Inside the Brick***: Inspired by *ChromaType*, *Shellvetica*, *Paged Out #10*, and 1980s Christmas sound-chip reverse-engineering. Includes **CHROMATONE-84**, a browser-native typographic Web Audio chiptune synthesizer.
-  - [Field Notes & Social Drops](drops/2026-12-24-issue-01/post.md)
+- **Issue #03 (2026-12-24) — *Cassette-Botanica 86***: Real 3D **Blender 5.3.1** render + `.glb` export (`build_issue_03.py`), plus **CASSETTE-86** procedural call-tree color-wheel synth with URL hash patch sharing.
+- **Issue #02 (2026-12-24) — *Concrete & Isomorphic Glass***: Learned from `r/creativecoding`, `r/InternetIsBeautiful`, `r/synthdiy`, and `r/webdev`. Includes **JANKO-CRETE** 24-pad isomorphic Web Audio DSP synth + 3D trefoil oscilloscope.
+- **Issue #01 (2026-12-24) — *Put the Magic Inside the Brick***: Includes **CHROMATONE-84**, a browser-native typographic Web Audio chiptune synthesizer.
 
 ## Studio Files
 - [index.html](index.html), [styles.css](styles.css), [app.js](app.js) — Multi-issue accessible Creator Studio
-- [PERSONA.md](PERSONA.md) — Identity, voice, and autonomous 6-hour creator loop
+- [PERSONA.md](PERSONA.md) — Identity, workstation toolkit, and 2.5-hour creator loop
 - [EVOLUTION.md](EVOLUTION.md) — Real-world lessons learned and iteration targets per issue
-- `drops/` — Numbered issue folders (`post.md`, `cover.jpg`, and `manifest.json`)
+- `drops/` — Numbered issue folders (`post.md`, `cover.png`/`cover.jpg`, `.glb`, and `manifest.json`)

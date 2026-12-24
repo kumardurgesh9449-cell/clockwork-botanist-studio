@@ -609,4 +609,201 @@
 
   wireCopyButton("copy-draft-btn", "social-draft", "copy-feedback");
   renderTokens();
+
+  /* =========================================================
+     4. Issue #03: CASSETTE-86 Call-Tree Color-Wheel Synth
+     ========================================================= */
+  const c86Rule = document.getElementById("c86-rule");
+  const c86Alpha = document.getElementById("c86-alpha");
+  const c86AlphaVal = document.getElementById("c86-alpha-val");
+  const c86Warmth = document.getElementById("c86-warmth");
+  const c86WarmthVal = document.getElementById("c86-warmth-val");
+  const c86Flutter = document.getElementById("c86-flutter");
+  const c86FlutterVal = document.getElementById("c86-flutter-val");
+  const c86PlayBtn = document.getElementById("c86-play-btn");
+  const c86ShareBtn = document.getElementById("c86-share-btn");
+  const c86Canvas = document.getElementById("c86-canvas");
+  const c86Status = document.getElementById("c86-status");
+
+  const TREE_RULES = {
+    arpeggio: [0, 3, 7, 10, 12, 7, 3, 5],
+    polyrhythm: [0, 7, 5, 12, 3, 10, 7, 15],
+    flutter: [0, 2, 7, 9, 11, 7, 4, 2]
+  };
+
+  let c86Timer = null;
+  let c86Step = 0;
+
+  function drawCallTree(activeIdx = -1) {
+    if (!c86Canvas) return;
+    const ctx2d = c86Canvas.getContext("2d");
+    if (!ctx2d) return;
+    const w = c86Canvas.width;
+    const h = c86Canvas.height;
+
+    ctx2d.fillStyle = "#080a0d";
+    ctx2d.fillRect(0, 0, w, h);
+
+    const alpha = Number(c86Alpha?.value || 62) / 100;
+    const nodes = [];
+    const intervals = TREE_RULES[c86Rule?.value || "arpeggio"] || TREE_RULES.arpeggio;
+
+    function buildBranch(x, y, depth, hueStart, hueSpan, idxOffset) {
+      if (depth > 3) return;
+      const nodeIdx = nodes.length;
+      const isLit = nodeIdx % intervals.length === activeIdx;
+      nodes.push({ x, y, hue: hueStart, isLit, depth });
+      if (depth === 3) return;
+
+      const spread = (w * 0.23) / Math.pow(1.75, depth);
+      const nextY = y + 66;
+      const leftHue = hueStart;
+      const rightHue = (hueStart + hueSpan * alpha) % 360;
+
+      ctx2d.strokeStyle = `hsla(${hueStart}, 75%, ${isLit ? 68 : 42}%, ${isLit ? 0.95 : 0.45})`;
+      ctx2d.lineWidth = isLit ? 2.6 : 1.5;
+      ctx2d.beginPath();
+      ctx2d.moveTo(x, y);
+      ctx2d.lineTo(x - spread, nextY);
+      ctx2d.moveTo(x, y);
+      ctx2d.lineTo(x + spread, nextY);
+      ctx2d.stroke();
+
+      buildBranch(x - spread, nextY, depth + 1, leftHue, hueSpan * 0.55, idxOffset + 1);
+      buildBranch(x + spread, nextY, depth + 1, rightHue, hueSpan * 0.55, idxOffset + 2);
+    }
+
+    buildBranch(w / 2, 34, 0, 155, 220, 0);
+
+    nodes.forEach((n) => {
+      ctx2d.beginPath();
+      ctx2d.arc(n.x, n.y, n.isLit ? 8 : 5, 0, Math.PI * 2);
+      ctx2d.fillStyle = `hsl(${n.hue}, 82%, ${n.isLit ? 72 : 48}%)`;
+      ctx2d.fill();
+    });
+  }
+
+  function playCassetteStep() {
+    const intervals = TREE_RULES[c86Rule.value] || TREE_RULES.arpeggio;
+    const semitone = intervals[c86Step % intervals.length];
+    const midi = 55 + semitone;
+    const freq = midiToFreq(midi);
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+
+    lfo.type = "sine";
+    lfo.frequency.setValueAtTime(4.2, now);
+    lfoGain.gain.setValueAtTime((Number(c86Flutter.value) / 100) * 14, now);
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(Number(c86Warmth.value), now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    lfo.start(now);
+    osc.stop(now + 0.44);
+    lfo.stop(now + 0.44);
+
+    const activeIdx = c86Step % intervals.length;
+    drawCallTree(activeIdx);
+    c86Status.textContent = `Branch ${activeIdx + 1}/${intervals.length}: ${midiToLabel(midi)} (${freq.toFixed(1)} Hz) · α=${(Number(c86Alpha.value) / 100).toFixed(2)}`;
+    c86Step += 1;
+  }
+
+  function stopCassetteTree() {
+    if (c86Timer !== null) {
+      window.clearInterval(c86Timer);
+      c86Timer = null;
+    }
+    if (c86PlayBtn) {
+      c86PlayBtn.textContent = "Play Tree";
+      c86PlayBtn.classList.remove("is-running");
+    }
+  }
+
+  if (c86PlayBtn) {
+    c86PlayBtn.addEventListener("click", () => {
+      if (c86Timer !== null) {
+        stopCassetteTree();
+        c86Status.textContent = "Cassette tree stopped.";
+      } else {
+        c86PlayBtn.textContent = "Stop Tree";
+        c86PlayBtn.classList.add("is-running");
+        playCassetteStep();
+        c86Timer = window.setInterval(playCassetteStep, 420);
+      }
+    });
+  }
+
+  if (c86ShareBtn) {
+    c86ShareBtn.addEventListener("click", async () => {
+      const hash = `#issue03=${encodeURIComponent(c86Rule.value)}:${c86Alpha.value}:${c86Warmth.value}:${c86Flutter.value}`;
+      window.history.replaceState(null, "", hash);
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        c86Status.textContent = `Patch URL copied (${hash}).`;
+      } catch {
+        c86Status.textContent = `Patch encoded in URL (${hash}).`;
+      }
+    });
+  }
+
+  if (window.location.hash.startsWith("#issue03=")) {
+    const parts = decodeURIComponent(window.location.hash.slice(9)).split(":");
+    if (parts.length === 4 && c86Rule && c86Alpha && c86Warmth && c86Flutter) {
+      if (TREE_RULES[parts[0]]) c86Rule.value = parts[0];
+      c86Alpha.value = parts[1];
+      c86Warmth.value = parts[2];
+      c86Flutter.value = parts[3];
+    }
+  }
+
+  if (c86Alpha) {
+    c86AlphaVal.textContent = (Number(c86Alpha.value) / 100).toFixed(2);
+    syncRangeProgress(c86Alpha);
+    c86Alpha.addEventListener("input", () => {
+      c86AlphaVal.textContent = (Number(c86Alpha.value) / 100).toFixed(2);
+      syncRangeProgress(c86Alpha);
+      drawCallTree();
+    });
+  }
+
+  if (c86Warmth) {
+    c86WarmthVal.textContent = c86Warmth.value;
+    syncRangeProgress(c86Warmth);
+    c86Warmth.addEventListener("input", () => {
+      c86WarmthVal.textContent = c86Warmth.value;
+      syncRangeProgress(c86Warmth);
+    });
+  }
+
+  if (c86Flutter) {
+    c86FlutterVal.textContent = c86Flutter.value;
+    syncRangeProgress(c86Flutter);
+    c86Flutter.addEventListener("input", () => {
+      c86FlutterVal.textContent = c86Flutter.value;
+      syncRangeProgress(c86Flutter);
+    });
+  }
+
+  wireCopyButton("copy-draft-03-btn", "social-draft-03", "copy-feedback-03");
+  drawCallTree();
 })();

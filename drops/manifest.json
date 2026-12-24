@@ -7,6 +7,38 @@
   },
   "issues": [
     {
+      "id": "2026-12-24-issue-03",
+      "number": 3,
+      "date": "2026-12-24",
+      "title": "Cassette-Botanica 86",
+      "artifact": "CASSETTE-86 Procedural Call-Tree Synth + Blender 5.3.1 GLB",
+      "cover": "drops/2026-12-24-issue-03/cover.png",
+      "glb": "drops/2026-12-24-issue-03/cassette_botanica.glb",
+      "post": "drops/2026-12-24-issue-03/post.md",
+      "signals": [
+        {
+          "title": "Ono-Sendai Model 7 (Cassette-Futurism 3D)",
+          "url": "https://runbeyondreality.com/",
+          "source": "Hacker News (#47, 69 pts)"
+        },
+        {
+          "title": "Coloring Call Stacks (Recursive Color-Wheel Splitting)",
+          "url": "https://kammerdienerb.github.io/blog/12-21-2026-coloring-call-stacks/12-21-2026-coloring-call-stacks.html",
+          "source": "Hacker News (#35, 55 pts)"
+        },
+        {
+          "title": "Code-Native Procedural Music Backlash",
+          "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
+          "source": "Hacker News (#40, 133 pts)"
+        },
+        {
+          "title": "Breathing & Low-Poly Silhouette Craft (r/blender)",
+          "url": "https://www.reddit.com/r/blender/comments/1yq5fil/breathing/",
+          "source": "r/blender · 5,132 pts"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-issue-02",
       "number": 2,
       "date": "2026-12-24",
@@ -14,33 +46,7 @@
       "artifact": "JANKO-CRETE Isomorphic Modal Synth & Trefoil Scope",
       "cover": "drops/2026-12-24-issue-02/cover.jpg",
       "post": "drops/2026-12-24-issue-02/post.md",
-      "signals": [
-        {
-          "title": "Polyphonic isomorphic Janko instrument (r/synthdiy)",
-          "url": "https://www.reddit.com/r/synthdiy/comments/1yqg679/the_instrument_ive_been_working_on_polyphonic/",
-          "source": "r/synthdiy · 250 pts"
-        },
-        {
-          "title": "Generative synth built in concrete (r/synthdiy)",
-          "url": "https://www.reddit.com/r/synthdiy/comments/1ynlsqx/generative_analog_synthesizer_for_ambient_music/",
-          "source": "r/synthdiy · 136 pts"
-        },
-        {
-          "title": "1KB of code that turns itself into a trefoil knot (r/creativecoding)",
-          "url": "https://www.reddit.com/r/creativecoding/comments/1yrffvm/1kb_of_code_that_turns_itself_into_a_trefoil_knot/",
-          "source": "r/creativecoding · 231 pts"
-        },
-        {
-          "title": "Community Sans from 130,000 drawings (r/InternetIsBeautiful)",
-          "url": "https://www.reddit.com/r/InternetIsBeautiful/comments/1yqbf6p/i_made_a_font_from_130000_drawings_by_strangers/",
-          "source": "r/InternetIsBeautiful · 628 pts"
-        },
-        {
-          "title": "Illuminated CSS drop-cap & Accessibility Debt (r/webdev)",
-          "url": "https://www.reddit.com/r/webdev/comments/1yrhq50/how_can_i_use_htmlcss_to_wrap_text_around_an_image/",
-          "source": "r/webdev · 342 pts & 187 pts"
-        }
-      ]
+      "signals": []
     },
     {
       "id": "2026-12-24-issue-01",
@@ -50,33 +56,7 @@
       "artifact": "CHROMATONE-84 Typographic Chiptune Synth",
       "cover": "drops/2026-12-24-issue-01/cover.jpg",
       "post": "drops/2026-12-24-issue-01/post.md",
-      "signals": [
-        {
-          "title": "Shellvetica",
-          "url": "https://eieio.games/shellvetica/",
-          "source": "Hacker News (#2, 1158 pts)"
-        },
-        {
-          "title": "ChromaType: Syntax Highlighting Baked into the Font",
-          "url": "https://paulirish.github.io/chromatype/",
-          "source": "Hacker News (#13, 67 pts)"
-        },
-        {
-          "title": "Paged Out Issue #10",
-          "url": "https://pagedout.institute/download/PagedOut_010.pdf",
-          "source": "Hacker News (#19, 253 pts)"
-        },
-        {
-          "title": "Reverse-engineering a tiny 1980s chip that plays Christmas tunes",
-          "url": "http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html",
-          "source": "Hacker News (#22, 191 pts)"
-        },
-        {
-          "title": "GitHub Trending: NVIDIA/NOCA & google-gemini/demolab",
-          "url": "https://github.com/trending",
-          "source": "GitHub Trending"
-        }
-      ]
+      "signals": []
     }
   ]
 }

@@ -38,13 +38,109 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-02" aria-selected="true" tabindex="0">Issue #02 · JANKO-CRETE</button>
+        <button type="button" role="tab" id="tab-btn-issue-03" aria-selected="true" tabindex="0">Issue #03 · CASSETTE-86</button>
+        <button type="button" role="tab" id="tab-btn-issue-02" aria-selected="false" tabindex="-1">Issue #02 · JANKO-CRETE</button>
         <button type="button" role="tab" id="tab-btn-issue-01" aria-selected="false" tabindex="-1">Issue #01 · CHROMATONE-84</button>
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #03 PANEL -->
+      <section id="panel-issue-03" role="tabpanel" aria-labelledby="tab-btn-issue-03">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #03 · December 24, 2026 · Blender 5.3.1 + Call-Tree DSP</p>
+              <h2>Cassette-Botanica 86</h2>
+              <p class="hero-lead illuminated-copy">
+                Modeled procedurally in Blender 5.3.1 and paired with a browser-native Web Audio tape engine: CASSETTE-86 turns recursive call trees into music, spending hue only where musical branches diverge.
+              </p>
+              <ul class="meta-pills">
+                <li>Blender 5.3.1 Render + GLB</li>
+                <li>Recursive Hue Call-Tree</li>
+                <li>Shareable URL Patch</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-24-issue-03/cassette_botanica.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <img
+                src="drops/2026-12-24-issue-03/cover.png"
+                alt="3D Blender render of the Cassette-Botanica 86 synthesizer deck with bakelite chassis, brass tape reels, glowing mint and amber keys, and copper botanical leaves"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+              >
+              <figcaption>Issue #03 Plate — Rendered in Blender 5.3.1 (`build_issue_03.py`).</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="cassette-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="cassette-heading">CASSETTE-86: Procedural Call-Tree Color-Wheel Synth</h2>
+                <p class="panel-subtitle">Each musical branch splits the color wheel by α (inspired by Coloring Call Stacks) while Web Audio DSP adds warm tape lowpass &amp; flutter.</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <div class="control-group">
+                <label for="c86-rule">Procedural Tree Rule</label>
+                <select id="c86-rule">
+                  <option value="arpeggio">Botanical Arpeggio</option>
+                  <option value="polyrhythm">Call-Stack Polyrhythm</option>
+                  <option value="flutter">Cassette Nocturne</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="c86-alpha">Hue Split α (<span id="c86-alpha-val">0.62</span>)</label>
+                <input type="range" id="c86-alpha" min="20" max="95" value="62">
+              </div>
+
+              <div class="control-group">
+                <label for="c86-warmth">Tape Warmth (<span id="c86-warmth-val">1600</span> Hz)</label>
+                <input type="range" id="c86-warmth" min="400" max="3800" value="1600">
+              </div>
+
+              <div class="control-group">
+                <label for="c86-flutter">Tape Flutter (<span id="c86-flutter-val">18</span>%)</label>
+                <input type="range" id="c86-flutter" min="0" max="60" value="18">
+              </div>
+
+              <button type="button" id="c86-play-btn" class="btn btn-primary">Play Tree</button>
+              <button type="button" id="c86-share-btn" class="btn">Share Patch URL</button>
+            </div>
+
+            <div class="janko-workspace">
+              <figure class="scope-frame">
+                <canvas id="c86-canvas" width="540" height="320" aria-label="Recursive musical call-tree color-wheel visualization"></canvas>
+                <figcaption>Hue splits only at branch points; brightness marks the active node.</figcaption>
+              </figure>
+
+              <div class="draft-box">
+                <label for="social-draft-03">Issue #03 Publish-Ready Post (X)</label>
+                <textarea id="social-draft-03" readonly>Built Issue #03 in Blender 5.3.1 + Web Audio DSP: CASSETTE-86.
+
+Inspired by cassette-futurism hardware, recursive call-tree color-wheel splitting &amp; open code-native music.
+
+Play the procedural tree synth + grab the .glb:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-03-btn" class="btn">Copy Issue #03 Post</button>
+                  <span id="copy-feedback-03" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="c86-status" class="status-line" role="status" aria-live="polite">Ready. Press Play Tree to traverse the procedural call tree or Share Patch URL to encode settings.</p>
+          </section>
+        </div>
+      </section>
+
       <!-- ISSUE #02 PANEL -->
-      <section id="panel-issue-02" role="tabpanel" aria-labelledby="tab-btn-issue-02">
+      <section id="panel-issue-02" role="tabpanel" aria-labelledby="tab-btn-issue-02" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>
