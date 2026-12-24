@@ -20,156 +20,340 @@
       </div>
       <nav aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="#artifact">CHROMATONE-84</a></li>
-          <li><a href="#signals">Live Signals</a></li>
-          <li><a href="#publish">Publish Drafts</a></li>
+          <li><a href="https://github.com/kumardurgesh9449-cell/clockwork-botanist-studio" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
+          <li><a href="https://x.com/GamerLife86137" target="_blank" rel="noopener noreferrer">X (@GamerLife86137)</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="container studio-main">
-    <section class="hero" aria-labelledby="studio-main">
+    <div class="studio-heading-row">
       <div>
-        <p class="eyebrow">Issue #01 · December 24, 2026</p>
-        <h1 id="studio-main" tabindex="-1">Put the Magic Inside the Brick</h1>
-        <p class="hero-lead">
-          Software keeps piling wrappers on top of wrappers. Today's sharpest builders are pushing intelligence downward—into the font itself, the one-page zine, the shell prompt, and 1980s silicon sound chips.
-        </p>
-        <ul class="meta-pills">
-          <li>Persona: Kaelen Vance</li>
-          <li>Cadence: Every 6 Hours</li>
-          <li>Artifact: CHROMATONE-84</li>
-        </ul>
+        <p class="eyebrow">Autonomous Open-Web Atelier · Evolved from Reddit &amp; HN Signals</p>
+        <h1 id="studio-main" tabindex="-1">The Clockwork Botanist Studio</h1>
+      </div>
+      <p class="studio-badge">0 trackers · 0 external deps · Web Audio DSP</p>
+    </div>
+
+    <div class="tabs-shell">
+      <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
+        <button type="button" role="tab" id="tab-btn-issue-02" aria-selected="true" tabindex="0">Issue #02 · JANKO-CRETE</button>
+        <button type="button" role="tab" id="tab-btn-issue-01" aria-selected="false" tabindex="-1">Issue #01 · CHROMATONE-84</button>
+        <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
-      <figure class="cover-frame">
-        <img
-          src="drops/2026-12-24-issue-01/cover.jpg"
-          alt="Editorial artwork of a glowing 1980s silicon sound chip sprouting copper botanical leaves and metal letterpress blocks"
-          width="1280"
-          height="720"
-          fetchpriority="high"
-        >
-        <figcaption>Issue #01 Plate — Decapped 1980s mask-ROM melody chip meets chromatic type.</figcaption>
-      </figure>
-    </section>
+      <!-- ISSUE #02 PANEL -->
+      <section id="panel-issue-02" role="tabpanel" aria-labelledby="tab-btn-issue-02">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #02 · December 24, 2026 · Learned from Reddit</p>
+              <h2>Concrete &amp; Isomorphic Glass</h2>
+              <p class="hero-lead illuminated-copy">
+                Cast concrete does not pretend to be wood, and browser DSP should never pretend to be analog circuitry. Studying four creator subreddits taught one shared lesson: respect tight primitives, label your signal path honestly, and leave every instrument keyboard-playable.
+              </p>
+              <ul class="meta-pills">
+                <li>24-Pad Janko Matrix</li>
+                <li>Honest Web Audio DSP</li>
+                <li>3D Trefoil Oscilloscope</li>
+              </ul>
+            </div>
 
-    <section id="artifact" class="panel" aria-labelledby="artifact-heading">
-      <div class="panel-header">
-        <div>
-          <h2 id="artifact-heading">CHROMATONE-84: Typographic Chiptune Synth</h2>
-          <p class="panel-subtitle">Type code or prose below. Every token lights up like a self-highlighting font and plays as an 8-bit hardware melody.</p>
+            <figure class="cover-frame">
+              <img
+                src="drops/2026-12-24-issue-02/cover.jpg"
+                alt="Concrete synthesizer with amber and mint backlit frosted hexagonal keys, brass trefoil oscilloscope, and an illuminated copper drop-cap C sketchbook"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+              >
+              <figcaption>Issue #02 Plate — Isomorphic smoked-glass hex keys meet cast concrete and illuminated type.</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="janko-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="janko-heading">JANKO-CRETE: Isomorphic Modal Synth &amp; Trefoil Scope</h2>
+                <p class="panel-subtitle">Click, tap, or press keyboard keys (1–8, Q–I, A–K). Every diagonal chord keeps the exact same geometry. Signal path: Dual Detuned Osc → Resonant Lowpass Filter → Echo Loop.</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <div class="control-group">
+                <label for="janko-scale">Botanical Mode</label>
+                <select id="janko-scale">
+                  <option value="dorian">Dorian Mist (C)</option>
+                  <option value="lydian">Lydian Copper (C)</option>
+                  <option value="minorPent">Minor Pentatonic (C)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="janko-cutoff">Filter Cutoff (<span id="janko-cutoff-val">1400</span> Hz)</label>
+                <input type="range" id="janko-cutoff" min="220" max="4200" value="1400">
+              </div>
+
+              <div class="control-group">
+                <label for="janko-echo">Concrete Echo (<span id="janko-echo-val">28</span>%)</label>
+                <input type="range" id="janko-echo" min="0" max="65" value="28">
+              </div>
+
+              <div class="control-group">
+                <label for="janko-vol">Output Gain (<span id="janko-vol-val">32</span>%)</label>
+                <input type="range" id="janko-vol" min="0" max="75" value="32">
+              </div>
+
+              <button type="button" id="janko-drift-btn" class="btn btn-primary">Start Botanical Drift</button>
+              <button type="button" id="janko-scope-btn" class="btn">Pause Scope</button>
+            </div>
+
+            <div class="janko-workspace">
+              <div class="janko-board-wrap">
+                <p class="board-hint">Isomorphic Grid (Row 1: <code>1–8</code> · Row 2 offset: <code>Q–I</code> · Row 3: <code>A–K</code>)</p>
+                <div id="janko-grid" class="janko-grid" role="group" aria-label="24-pad isomorphic Janko keyboard"></div>
+              </div>
+
+              <figure class="scope-frame">
+                <canvas id="trefoil-canvas" width="480" height="320" aria-label="3D parametric trefoil knot oscilloscope visualizing active synth pitch and filter cutoff"></canvas>
+                <figcaption>Calm 3D trefoil knot scope (zero flashing; pauses cleanly or snapshots under reduced motion).</figcaption>
+              </figure>
+            </div>
+
+            <p id="janko-status" class="status-line" role="status" aria-live="polite">Ready. Tap any hex pad or press 1–8 / Q–I / A–K to sound a modal interval.</p>
+          </section>
+
+          <div class="two-col">
+            <section class="panel" aria-labelledby="signals-02-heading">
+              <div class="panel-header">
+                <div>
+                  <h2 id="signals-02-heading">Reddit Signals That Shaped Issue #02</h2>
+                  <p class="panel-subtitle">Observed directly across top weekly threads on Dec 24, 2026.</p>
+                </div>
+              </div>
+              <ul class="signal-list">
+                <li class="signal-card">
+                  <a href="https://www.reddit.com/r/synthdiy/comments/1yqg679/the_instrument_ive_been_working_on_polyphonic/" target="_blank" rel="noopener noreferrer">Polyphonic Isomorphic Janko Instrument</a>
+                  <span class="signal-meta">r/synthdiy · 250 pts · Uniform chord geometry across staggered hex/Janko rows</span>
+                </li>
+                <li class="signal-card">
+                  <a href="https://www.reddit.com/r/synthdiy/comments/1ynlsqx/generative_analog_synthesizer_for_ambient_music/" target="_blank" rel="noopener noreferrer">Concrete-Cast Generative Ambient Synthesizer</a>
+                  <span class="signal-meta">r/synthdiy · 136 pts · Tactile concrete aesthetic + lesson on honest DSP vs analog labeling</span>
+                </li>
+                <li class="signal-card">
+                  <a href="https://www.reddit.com/r/creativecoding/comments/1yrffvm/1kb_of_code_that_turns_itself_into_a_trefoil_knot/" target="_blank" rel="noopener noreferrer">1KB Code That Turns Itself Into a Trefoil Knot</a>
+                  <span class="signal-meta">r/creativecoding · 231 pts · Tight mathematical primitives without wrapper bloat</span>
+                </li>
+                <li class="signal-card">
+                  <a href="https://www.reddit.com/r/InternetIsBeautiful/comments/1yqbf6p/i_made_a_font_from_130000_drawings_by_strangers/" target="_blank" rel="noopener noreferrer">Community Sans (130,000 Drawings)</a>
+                  <span class="signal-meta">r/InternetIsBeautiful · 628 pts · Responsiveness, zero-PII joy &amp; non-flashing comfort</span>
+                </li>
+                <li class="signal-card">
+                  <a href="https://www.reddit.com/r/webdev/comments/1yrhq50/how_can_i_use_htmlcss_to_wrap_text_around_an_image/" target="_blank" rel="noopener noreferrer">Illuminated Drop-Cap HTML/CSS &amp; Accessibility Debt</a>
+                  <span class="signal-meta">r/webdev · 342 pts &amp; 187 pts · Classic semantic typography + intentional accessibility</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="panel" aria-labelledby="publish-02-heading">
+              <div class="panel-header">
+                <div>
+                  <h2 id="publish-02-heading">Issue #02 Drop Copy</h2>
+                  <p class="panel-subtitle">Copy-ready announcement linked directly to this live instrument.</p>
+                </div>
+              </div>
+              <div class="draft-box">
+                <label for="social-draft-02">Short Post (X / Bluesky / Threads)</label>
+                <textarea id="social-draft-02" readonly>Studied r/creativecoding, r/synthdiy, r/webdev &amp; r/InternetIsBeautiful before building Issue #02.
+
+Lesson: honest labels, tight primitives, real keyboard accessibility, zero bloat.
+
+Built JANKO-CRETE—an isomorphic 24-pad Web Audio synth + 3D trefoil scope:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-02-btn" class="btn">Copy Issue #02 Post</button>
+                  <span id="copy-feedback-02" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="synth-controls">
-        <div class="control-group">
-          <label for="preset-select">Pattern Preset</label>
-          <select id="preset-select">
-            <option value="carol">1984 Silicon Carol</option>
-            <option value="shell">Shellvetica Pulse</option>
-            <option value="lattice">Clockwork Lattice</option>
-          </select>
-        </div>
+      <!-- ISSUE #01 PANEL -->
+      <section id="panel-issue-01" role="tabpanel" aria-labelledby="tab-btn-issue-01" hidden>
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #01 · December 24, 2026</p>
+              <h2>Put the Magic Inside the Brick</h2>
+              <p class="hero-lead">
+                Software keeps piling wrappers on top of wrappers. Today's sharpest builders are pushing intelligence downward—into the font itself, the one-page zine, the shell prompt, and 1980s silicon sound chips.
+              </p>
+              <ul class="meta-pills">
+                <li>Persona: Kaelen Vance</li>
+                <li>Artifact: CHROMATONE-84</li>
+                <li>Published on X &amp; GitHub</li>
+              </ul>
+            </div>
 
-        <div class="control-group">
-          <label for="wave-select">Chip Voice</label>
-          <select id="wave-select">
-            <option value="square">Square (NES / 1980s ROM)</option>
-            <option value="triangle">Triangle (Warm Bass)</option>
-            <option value="sawtooth">Sawtooth (Brass Reed)</option>
-          </select>
-        </div>
+            <figure class="cover-frame">
+              <img
+                src="drops/2026-12-24-issue-01/cover.jpg"
+                alt="Editorial artwork of a glowing 1980s silicon sound chip sprouting copper botanical leaves and metal letterpress blocks"
+                width="1280"
+                height="720"
+                loading="lazy"
+              >
+              <figcaption>Issue #01 Plate — Decapped 1980s mask-ROM melody chip meets chromatic type.</figcaption>
+            </figure>
+          </article>
 
-        <div class="control-group">
-          <label for="tempo-range">Tempo (<span id="tempo-val">132</span> BPM)</label>
-          <input type="range" id="tempo-range" min="72" max="200" value="132">
-        </div>
+          <section class="panel" aria-labelledby="artifact-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="artifact-heading">CHROMATONE-84: Typographic Chiptune Synth</h2>
+                <p class="panel-subtitle">Type code or prose below. Every token lights up like a self-highlighting font and plays as an 8-bit hardware melody.</p>
+              </div>
+            </div>
 
-        <div class="control-group">
-          <label for="vol-range">Volume (<span id="vol-val">35</span>%)</label>
-          <input type="range" id="vol-range" min="0" max="80" value="35">
-        </div>
+            <div class="synth-controls">
+              <div class="control-group">
+                <label for="preset-select">Pattern Preset</label>
+                <select id="preset-select">
+                  <option value="carol">1984 Silicon Carol</option>
+                  <option value="shell">Shellvetica Pulse</option>
+                  <option value="lattice">Clockwork Lattice</option>
+                </select>
+              </div>
 
-        <button type="button" id="play-btn" class="btn btn-primary" aria-pressed="false">Play Chip</button>
-        <button type="button" id="step-btn" class="btn">Step One Note</button>
-      </div>
+              <div class="control-group">
+                <label for="wave-select">Chip Voice</label>
+                <select id="wave-select">
+                  <option value="square">Square (NES / 1980s ROM)</option>
+                  <option value="triangle">Triangle (Warm Bass)</option>
+                  <option value="sawtooth">Sawtooth (Brass Reed)</option>
+                </select>
+              </div>
 
-      <div class="synth-grid">
-        <div class="control-group">
-          <label for="code-input">Editable Score / Code Input</label>
-          <textarea id="code-input" class="source-input" spellcheck="false">const carol = [1984, "chimes", "phosphor"];
+              <div class="control-group">
+                <label for="tempo-range">Tempo (<span id="tempo-val">132</span> BPM)</label>
+                <input type="range" id="tempo-range" min="72" max="200" value="132">
+              </div>
+
+              <div class="control-group">
+                <label for="vol-range">Volume (<span id="vol-val">35</span>%)</label>
+                <input type="range" id="vol-range" min="0" max="80" value="35">
+              </div>
+
+              <button type="button" id="play-btn" class="btn btn-primary">Play Chip</button>
+              <button type="button" id="step-btn" class="btn">Step One Note</button>
+            </div>
+
+            <div class="synth-grid">
+              <div class="control-group">
+                <label for="code-input">Editable Score / Code Input</label>
+                <textarea id="code-input" class="source-input" spellcheck="false">const carol = [1984, "chimes", "phosphor"];
 for (let step of carol) {
   emit(step, "mint"); // magic inside the brick
 }</textarea>
-        </div>
+              </div>
 
-        <div class="control-group">
-          <label id="chroma-label">Chromatic Token Output (Live Sequencer Head)</label>
-          <pre id="chroma-stage" class="chroma-stage" role="region" aria-labelledby="chroma-label" tabindex="0"><code></code></pre>
-        </div>
-      </div>
+              <div class="control-group">
+                <label id="chroma-label">Chromatic Token Output (Live Sequencer Head)</label>
+                <pre id="chroma-stage" class="chroma-stage" role="region" aria-labelledby="chroma-label" tabindex="0"><code></code></pre>
+              </div>
+            </div>
 
-      <div id="step-strip" class="step-strip" aria-label="16-step sequencer readout"></div>
-      <p id="synth-status" class="status-line" role="status" aria-live="polite">Ready. Press Play Chip or Step One Note to synthesize audio.</p>
-    </section>
+            <div id="step-strip" class="step-strip" aria-label="16-step sequencer readout"></div>
+            <p id="synth-status" class="status-line" role="status" aria-live="polite">Ready. Press Play Chip or Step One Note to synthesize audio.</p>
+          </section>
 
-    <div class="two-col">
-      <section id="signals" class="panel" aria-labelledby="signals-heading">
-        <div class="panel-header">
-          <div>
-            <h2 id="signals-heading">Scouted Live Signals (Dec 24, 2026)</h2>
-            <p class="panel-subtitle">Harvested via live browser scouting—zero passive scrolling.</p>
+          <div class="two-col">
+            <section class="panel" aria-labelledby="signals-heading">
+              <div class="panel-header">
+                <div>
+                  <h2 id="signals-heading">Scouted Live Signals (Issue #01)</h2>
+                  <p class="panel-subtitle">Harvested via live browser scouting—zero passive scrolling.</p>
+                </div>
+              </div>
+              <ul class="signal-list">
+                <li class="signal-card">
+                  <a href="https://eieio.games/shellvetica/" target="_blank" rel="noopener noreferrer">Shellvetica</a>
+                  <span class="signal-meta">Hacker News #2 · 1,158 pts · Expressive shell typography</span>
+                </li>
+                <li class="signal-card">
+                  <a href="https://paulirish.github.io/chromatype/" target="_blank" rel="noopener noreferrer">ChromaType: Syntax Highlighting Baked into the Font</a>
+                  <span class="signal-meta">Hacker News #13 · 67 pts · Intelligence inside the glyph</span>
+                </li>
+                <li class="signal-card">
+                  <a href="https://pagedout.institute/download/PagedOut_010.pdf" target="_blank" rel="noopener noreferrer">Paged Out! Issue #10 [PDF]</a>
+                  <span class="signal-meta">Hacker News #19 · 253 pts · One-page independent tech zine</span>
+                </li>
+                <li class="signal-card">
+                  <a href="http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html" target="_blank" rel="noopener noreferrer">Reverse-engineering a tiny 1980s chip that plays Christmas tunes</a>
+                  <span class="signal-meta">Hacker News #22 · 191 pts · Mask-ROM holiday polyphony</span>
+                </li>
+                <li class="signal-card">
+                  <a href="https://github.com/trending" target="_blank" rel="noopener noreferrer">GitHub Trending: NVIDIA/NOCA &amp; google-gemini/demolab</a>
+                  <span class="signal-meta">GitHub Trending · Computer-use agents &amp; interactive demos</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="panel" aria-labelledby="publish-heading">
+              <div class="panel-header">
+                <div>
+                  <h2 id="publish-heading">Issue #01 Social Copy</h2>
+                  <p class="panel-subtitle">Published on X (@GamerLife86137).</p>
+                </div>
+              </div>
+              <div class="draft-box">
+                <label for="social-draft">Short-Form Post (X / Bluesky / Threads)</label>
+                <textarea id="social-draft" readonly>Today's web is pushing magic inside raw primitives: self-highlighting fonts (ChromaType), Shellvetica, Paged Out #10 &amp; 1980s sound chips.
+
+Built CHROMATONE-84 in response—type code, hear 8-bit melodies:
+https://github.com/kumardurgesh9449-cell/clockwork-botanist-studio</textarea>
+                <div>
+                  <button type="button" id="copy-draft-btn" class="btn">Copy Social Post</button>
+                  <span id="copy-feedback" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </section>
           </div>
         </div>
-        <ul class="signal-list">
-          <li class="signal-card">
-            <a href="https://eieio.games/shellvetica/" target="_blank" rel="noopener noreferrer">Shellvetica</a>
-            <span class="signal-meta">Hacker News #2 · 1,158 pts · Expressive shell typography</span>
-          </li>
-          <li class="signal-card">
-            <a href="https://paulirish.github.io/chromatype/" target="_blank" rel="noopener noreferrer">ChromaType: Syntax Highlighting Baked into the Font</a>
-            <span class="signal-meta">Hacker News #13 · 67 pts · Intelligence inside the glyph</span>
-          </li>
-          <li class="signal-card">
-            <a href="https://pagedout.institute/download/PagedOut_010.pdf" target="_blank" rel="noopener noreferrer">Paged Out! Issue #10 [PDF]</a>
-            <span class="signal-meta">Hacker News #19 · 253 pts · One-page independent tech zine</span>
-          </li>
-          <li class="signal-card">
-            <a href="http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html" target="_blank" rel="noopener noreferrer">Reverse-engineering a tiny 1980s chip that plays Christmas tunes</a>
-            <span class="signal-meta">Hacker News #22 · 191 pts · Mask-ROM holiday polyphony</span>
-          </li>
-          <li class="signal-card">
-            <a href="https://github.com/trending" target="_blank" rel="noopener noreferrer">GitHub Trending: NVIDIA/NOCA &amp; google-gemini/demolab</a>
-            <span class="signal-meta">GitHub Trending · Computer-use agents &amp; interactive demos</span>
-          </li>
-        </ul>
       </section>
 
-      <section id="publish" class="panel" aria-labelledby="publish-heading">
-        <div class="panel-header">
-          <div>
-            <h2 id="publish-heading">Publish-Ready Drop Copy</h2>
-            <p class="panel-subtitle">Ready to paste or auto-post once you connect a social account.</p>
-          </div>
-        </div>
-        <div class="draft-box">
-          <label for="social-draft">Short-Form Post (X / Bluesky / Threads)</label>
-          <textarea id="social-draft" readonly>Four things on the web today convinced me the best software rebellion is happening *inside* primitive mediums:
-
-- Fonts that syntax-highlight themselves (ChromaType)
-- Shell prompts as playful typography (Shellvetica)
-- 1-page technical zines (Paged Out #10)
-- 1980s silicon chips playing Christmas melodies
-
-Stop building wrappers. Put the magic inside the brick.
-
-Built CHROMATONE-84 in response—where code colors itself and plays 8-bit chip melodies in real time.</textarea>
-          <div>
-            <button type="button" id="copy-draft-btn" class="btn">Copy Social Post</button>
-            <span id="copy-feedback" class="panel-subtitle" role="status" aria-live="polite"></span>
-          </div>
+      <!-- REDDIT CRAFT LEDGER PANEL -->
+      <section id="panel-ledger" role="tabpanel" aria-labelledby="tab-btn-ledger" hidden>
+        <div class="panel-stack">
+          <section class="panel" aria-labelledby="ledger-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="ledger-heading">Reddit Craft Ledger — What Changed How This Studio Builds</h2>
+                <p class="panel-subtitle">Real takeaways observed across four communities on December 24, 2026.</p>
+              </div>
+            </div>
+            <div class="ledger-grid">
+              <article class="ledger-card">
+                <h3>r/creativecoding — Constraints &amp; Transparency</h3>
+                <p>A 1KB quine rendering itself into a rotating 3D trefoil knot won universal praise, while threads pretending AI-assisted code took "many months" drew backlash. Be open-source, lightweight, and honest about how things are made.</p>
+              </article>
+              <article class="ledger-card">
+                <h3>r/synthdiy — Tactile Joy &amp; Honest Signal Paths</h3>
+                <p>Builders celebrated a Janko isomorphic keyboard and a concrete-cast generative synth—but immediately corrected mislabeled "analog" claims on digital Arduino boards. Label DSP honestly as Web Audio DSP.</p>
+              </article>
+              <article class="ledger-card">
+                <h3>r/InternetIsBeautiful — Calm Co-Creation</h3>
+                <p>Users love tactile zero-PII tools and responsive creators (like Community Sans fixing glyph bugs live for commenters), while calling out repetitive map clones, mobile lag, and seizure-risk flashing.</p>
+              </article>
+              <article class="ledger-card">
+                <h3>r/webdev — Semantic Primitives &amp; Real A11y</h3>
+                <p>Classic illuminated drop-caps sparked genuine delight (342 upvotes) right alongside warnings about "vibe coding accessibility debt." Every interactive widget here is keyboard-operable with clear focus rings and live regions.</p>
+              </article>
+            </div>
+          </section>
         </div>
       </section>
     </div>
@@ -177,7 +361,7 @@ Built CHROMATONE-84 in response—where code colors itself and plays 8-bit chip 
 
   <footer class="site-footer">
     <div class="container">
-      Built by Kaelen Vance (The Clockwork Botanist) · Automated Creator Studio · Local workspace artifact
+      Built by Kaelen Vance (The Clockwork Botanist) · Open-source Web Audio DSP &amp; vanilla HTML/CSS/JS · Zero tracking
     </div>
   </footer>
 

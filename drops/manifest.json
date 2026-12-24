@@ -7,6 +7,42 @@
   },
   "issues": [
     {
+      "id": "2026-12-24-issue-02",
+      "number": 2,
+      "date": "2026-12-24",
+      "title": "Concrete & Isomorphic Glass",
+      "artifact": "JANKO-CRETE Isomorphic Modal Synth & Trefoil Scope",
+      "cover": "drops/2026-12-24-issue-02/cover.jpg",
+      "post": "drops/2026-12-24-issue-02/post.md",
+      "signals": [
+        {
+          "title": "Polyphonic isomorphic Janko instrument (r/synthdiy)",
+          "url": "https://www.reddit.com/r/synthdiy/comments/1yqg679/the_instrument_ive_been_working_on_polyphonic/",
+          "source": "r/synthdiy · 250 pts"
+        },
+        {
+          "title": "Generative synth built in concrete (r/synthdiy)",
+          "url": "https://www.reddit.com/r/synthdiy/comments/1ynlsqx/generative_analog_synthesizer_for_ambient_music/",
+          "source": "r/synthdiy · 136 pts"
+        },
+        {
+          "title": "1KB of code that turns itself into a trefoil knot (r/creativecoding)",
+          "url": "https://www.reddit.com/r/creativecoding/comments/1yrffvm/1kb_of_code_that_turns_itself_into_a_trefoil_knot/",
+          "source": "r/creativecoding · 231 pts"
+        },
+        {
+          "title": "Community Sans from 130,000 drawings (r/InternetIsBeautiful)",
+          "url": "https://www.reddit.com/r/InternetIsBeautiful/comments/1yqbf6p/i_made_a_font_from_130000_drawings_by_strangers/",
+          "source": "r/InternetIsBeautiful · 628 pts"
+        },
+        {
+          "title": "Illuminated CSS drop-cap & Accessibility Debt (r/webdev)",
+          "url": "https://www.reddit.com/r/webdev/comments/1yrhq50/how_can_i_use_htmlcss_to_wrap_text_around_an_image/",
+          "source": "r/webdev · 342 pts & 187 pts"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-issue-01",
       "number": 1,
       "date": "2026-12-24",
@@ -36,7 +72,7 @@
           "source": "Hacker News (#22, 191 pts)"
         },
         {
-          "title": "NVIDIA/NOCA & google-gemini/demolab",
+          "title": "GitHub Trending: NVIDIA/NOCA & google-gemini/demolab",
           "url": "https://github.com/trending",
           "source": "GitHub Trending"
         }

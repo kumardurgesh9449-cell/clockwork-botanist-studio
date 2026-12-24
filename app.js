@@ -1,19 +1,413 @@
 (() => {
+  /* =========================================================
+     1. Accessible Studio Tabs (Arrow roving focus + hidden)
+     ========================================================= */
+  const tabs = Array.from(document.querySelectorAll('.studio-tablist [role="tab"]'));
+  const panels = new Map(
+    tabs.map((tab) => [tab, document.querySelector(`[aria-labelledby="${tab.id}"]`)])
+  );
+
+  function selectTab(nextTab, moveFocus = false) {
+    for (const tab of tabs) {
+      const active = tab === nextTab;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      const panel = panels.get(tab);
+      if (panel) panel.hidden = !active;
+    }
+    if (moveFocus) {
+      nextTab.focus();
+      nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => selectTab(tab, false));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        selectTab(tabs[(idx + 1) % tabs.length], true);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        selectTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        selectTab(tabs[0], true);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        selectTab(tabs[tabs.length - 1], true);
+      }
+    });
+  });
+
+  /* Shared Web Audio context & range progress helper */
+  let sharedAudioCtx = null;
+  function getAudioContext() {
+    if (!sharedAudioCtx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      sharedAudioCtx = new AudioCtx();
+    }
+    if (sharedAudioCtx.state === "suspended") {
+      sharedAudioCtx.resume();
+    }
+    return sharedAudioCtx;
+  }
+
+  function syncRangeProgress(input) {
+    if (!CSS.supports("accent-color", "auto")) {
+      const min = Number(input.min || 0);
+      const max = Number(input.max || 100);
+      const pct = ((Number(input.value) - min) / (max - min)) * 100;
+      input.style.setProperty("--progress", `${pct}%`);
+    }
+  }
+
+  function wireCopyButton(btnId, textId, feedbackId) {
+    const btn = document.getElementById(btnId);
+    const box = document.getElementById(textId);
+    const msg = document.getElementById(feedbackId);
+    if (!btn || !box || !msg) return;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(box.value);
+        msg.textContent = "Copied post to clipboard.";
+      } catch {
+        box.select();
+        msg.textContent = "Selected text—press Ctrl+C to copy.";
+      }
+    });
+  }
+
+  /* =========================================================
+     2. Issue #02: JANKO-CRETE Isomorphic Synth & Trefoil Scope
+     ========================================================= */
+  const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const MODE_INTERVALS = {
+    dorian: [0, 2, 3, 5, 7, 9, 10, 12],
+    lydian: [0, 2, 4, 6, 7, 9, 11, 12],
+    minorPent: [0, 3, 5, 7, 10, 12, 15, 17]
+  };
+
+  // Janko-inspired isomorphic layout: whole-tone steps (+2 semitones) across columns,
+  // +1 semitone offset on middle staggered row, +12 semitones octave step across rows.
+  const JANKO_ROWS = [
+    { keys: ["1", "2", "3", "4", "5", "6", "7", "8"], baseMidi: 60, offset: false },
+    { keys: ["Q", "W", "E", "R", "T", "Y", "U", "I"], baseMidi: 53, offset: true },
+    { keys: ["A", "S", "D", "F", "G", "H", "J", "K"], baseMidi: 48, offset: false }
+  ];
+
+  const jankoGrid = document.getElementById("janko-grid");
+  const jankoScale = document.getElementById("janko-scale");
+  const jankoCutoff = document.getElementById("janko-cutoff");
+  const jankoCutoffVal = document.getElementById("janko-cutoff-val");
+  const jankoEcho = document.getElementById("janko-echo");
+  const jankoEchoVal = document.getElementById("janko-echo-val");
+  const jankoVol = document.getElementById("janko-vol");
+  const jankoVolVal = document.getElementById("janko-vol-val");
+  const jankoDriftBtn = document.getElementById("janko-drift-btn");
+  const jankoScopeBtn = document.getElementById("janko-scope-btn");
+  const jankoStatus = document.getElementById("janko-status");
+  const trefoilCanvas = document.getElementById("trefoil-canvas");
+
+  const padByKey = new Map();
+  const allPads = [];
+  let jankoMaster = null;
+  let jankoFilter = null;
+  let jankoDelay = null;
+  let jankoFeedback = null;
+  let driftTimer = null;
+  let driftIndex = 0;
+  let scopePaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let scopeAngle = 0.4;
+  let lastFreqHz = 261.63;
+  let scopeEnergy = 0.25;
+  let scopeRaf = null;
+
+  function midiToFreq(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  function midiToLabel(midi) {
+    const note = NOTE_NAMES[midi % 12];
+    const octave = Math.floor(midi / 12) - 1;
+    return `${note}${octave}`;
+  }
+
+  function ensureJankoBus(ctx) {
+    if (jankoMaster) return;
+    jankoFilter = ctx.createBiquadFilter();
+    jankoFilter.type = "lowpass";
+    jankoFilter.frequency.value = Number(jankoCutoff.value);
+    jankoFilter.Q.value = 3.2;
+
+    jankoDelay = ctx.createDelay(1.0);
+    jankoDelay.delayTime.value = 0.28;
+
+    jankoFeedback = ctx.createGain();
+    jankoFeedback.gain.value = Number(jankoEcho.value) / 100;
+
+    jankoMaster = ctx.createGain();
+    jankoMaster.gain.value = Number(jankoVol.value) / 100;
+
+    jankoFilter.connect(jankoMaster);
+    jankoFilter.connect(jankoDelay);
+    jankoDelay.connect(jankoFeedback);
+    jankoFeedback.connect(jankoDelay);
+    jankoDelay.connect(jankoMaster);
+    jankoMaster.connect(ctx.destination);
+  }
+
+  function triggerJankoNote(midi, label, padEl) {
+    const ctx = getAudioContext();
+    ensureJankoBus(ctx);
+
+    const freq = midiToFreq(midi);
+    const now = ctx.currentTime;
+    const oscA = ctx.createOscillator();
+    const oscB = ctx.createOscillator();
+    const voiceEnv = ctx.createGain();
+
+    oscA.type = "sine";
+    oscB.type = "triangle";
+    oscA.frequency.setValueAtTime(freq, now);
+    oscB.frequency.setValueAtTime(freq * 1.004, now);
+
+    voiceEnv.gain.setValueAtTime(0.0001, now);
+    voiceEnv.gain.linearRampToValueAtTime(0.45, now + 0.025);
+    voiceEnv.gain.exponentialRampToValueAtTime(0.0008, now + 0.72);
+
+    oscA.connect(voiceEnv);
+    oscB.connect(voiceEnv);
+    voiceEnv.connect(jankoFilter);
+
+    oscA.start(now);
+    oscB.start(now);
+    oscA.stop(now + 0.75);
+    oscB.stop(now + 0.75);
+
+    lastFreqHz = freq;
+    scopeEnergy = 1.0;
+
+    if (padEl) {
+      padEl.classList.add("is-active");
+      window.setTimeout(() => padEl.classList.remove("is-active"), 240);
+    }
+
+    jankoStatus.textContent = `Sounded ${label} (${freq.toFixed(1)} Hz) · Lowpass ${jankoCutoff.value} Hz · Web Audio DSP`;
+    drawTrefoilFrame();
+  }
+
+  if (jankoGrid) {
+    JANKO_ROWS.forEach((row) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = row.offset ? "janko-row is-offset" : "janko-row";
+      row.keys.forEach((keyLabel, colIdx) => {
+        const midi = row.baseMidi + colIdx * 2 + (row.offset ? 1 : 0);
+        const label = midiToLabel(midi);
+        const pad = document.createElement("button");
+        pad.type = "button";
+        pad.className = label.includes("#") ? "janko-pad is-accidental" : "janko-pad";
+        pad.setAttribute("aria-label", `Play note ${label}, key ${keyLabel}`);
+
+        const noteSpan = document.createElement("span");
+        noteSpan.className = "pad-note";
+        noteSpan.textContent = label;
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "pad-key";
+        keySpan.textContent = keyLabel;
+
+        pad.append(noteSpan, keySpan);
+        pad.addEventListener("pointerdown", () => triggerJankoNote(midi, label, pad));
+        pad.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerJankoNote(midi, label, pad);
+          }
+        });
+
+        rowEl.appendChild(pad);
+        padByKey.set(keyLabel.toLowerCase(), { midi, label, pad });
+        allPads.push({ midi, label, pad });
+      });
+      jankoGrid.appendChild(rowEl);
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const activePanel = document.getElementById("panel-issue-02");
+    if (!activePanel || activePanel.hidden) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    const hit = padByKey.get(e.key.toLowerCase());
+    if (hit) {
+      triggerJankoNote(hit.midi, hit.label, hit.pad);
+    }
+  });
+
+  function stopDrift() {
+    if (driftTimer !== null) {
+      window.clearInterval(driftTimer);
+      driftTimer = null;
+    }
+    if (jankoDriftBtn) {
+      jankoDriftBtn.textContent = "Start Botanical Drift";
+      jankoDriftBtn.classList.remove("is-running");
+    }
+  }
+
+  function startDrift() {
+    stopDrift();
+    if (jankoDriftBtn) {
+      jankoDriftBtn.textContent = "Stop Botanical Drift";
+      jankoDriftBtn.classList.add("is-running");
+    }
+    const tick = () => {
+      const intervals = MODE_INTERVALS[jankoScale.value] || MODE_INTERVALS.dorian;
+      const step = intervals[driftIndex % intervals.length];
+      const midi = 60 + step;
+      const label = midiToLabel(midi);
+      const matchingPad = allPads.find((p) => p.midi === midi)?.pad || allPads[driftIndex % allPads.length]?.pad;
+      triggerJankoNote(midi, label, matchingPad);
+      driftIndex += (driftIndex % 3 === 0 ? 2 : 1);
+    };
+    tick();
+    driftTimer = window.setInterval(tick, 680);
+  }
+
+  if (jankoDriftBtn) {
+    jankoDriftBtn.addEventListener("click", () => {
+      if (driftTimer !== null) {
+        stopDrift();
+        jankoStatus.textContent = "Botanical Drift stopped.";
+      } else {
+        startDrift();
+      }
+    });
+  }
+
+  function drawTrefoilFrame() {
+    if (!trefoilCanvas) return;
+    const ctx2d = trefoilCanvas.getContext("2d");
+    if (!ctx2d) return;
+    const w = trefoilCanvas.width;
+    const h = trefoilCanvas.height;
+
+    ctx2d.fillStyle = "#080a0d";
+    ctx2d.fillRect(0, 0, w, h);
+
+    // Subtle grid lines
+    ctx2d.strokeStyle = "#19212a";
+    ctx2d.lineWidth = 1;
+    ctx2d.beginPath();
+    ctx2d.moveTo(0, h / 2);
+    ctx2d.lineTo(w, h / 2);
+    ctx2d.moveTo(w / 2, 0);
+    ctx2d.lineTo(w / 2, h);
+    ctx2d.stroke();
+
+    const cutoffNorm = Number(jankoCutoff.value) / 4200;
+    const pitchTwist = (lastFreqHz / 440) * 0.65;
+    const scale = Math.min(w, h) * (0.145 + scopeEnergy * 0.025);
+    const steps = 220;
+
+    ctx2d.lineWidth = 2.2;
+    for (let pass = 0; pass < 2; pass += 1) {
+      ctx2d.beginPath();
+      ctx2d.strokeStyle = pass === 0 ? "#52e5b2" : "#e69d45";
+      const phaseOffset = pass * 0.14;
+      for (let i = 0; i <= steps; i += 1) {
+        const t = (i / steps) * Math.PI * 2;
+        const x3 = Math.sin(t) + 2 * Math.sin(2 * t);
+        const y3 = Math.cos(t) - 2 * Math.cos(2 * t);
+        const z3 = -Math.sin(3 * t) * (0.85 + cutoffNorm * 0.65);
+
+        const rot = scopeAngle + phaseOffset + pitchTwist * 0.2;
+        const xr = x3 * Math.cos(rot) - z3 * Math.sin(rot);
+        const zr = x3 * Math.sin(rot) + z3 * Math.cos(rot);
+        const perspective = 1 / (1 - zr * 0.08);
+
+        const px = w / 2 + xr * scale * perspective;
+        const py = h / 2 + y3 * scale * perspective;
+        if (i === 0) ctx2d.moveTo(px, py);
+        else ctx2d.lineTo(px, py);
+      }
+      ctx2d.stroke();
+    }
+  }
+
+  function animateScope() {
+    if (scopePaused) {
+      scopeRaf = null;
+      return;
+    }
+    scopeAngle += 0.008;
+    scopeEnergy = Math.max(0.25, scopeEnergy * 0.96);
+    drawTrefoilFrame();
+    scopeRaf = window.requestAnimationFrame(animateScope);
+  }
+
+  if (jankoScopeBtn) {
+    jankoScopeBtn.textContent = scopePaused ? "Resume Scope" : "Pause Scope";
+    jankoScopeBtn.addEventListener("click", () => {
+      scopePaused = !scopePaused;
+      jankoScopeBtn.textContent = scopePaused ? "Resume Scope" : "Pause Scope";
+      if (!scopePaused && !scopeRaf) {
+        animateScope();
+      }
+    });
+  }
+
+  if (jankoCutoff) {
+    syncRangeProgress(jankoCutoff);
+    jankoCutoff.addEventListener("input", () => {
+      jankoCutoffVal.textContent = jankoCutoff.value;
+      syncRangeProgress(jankoCutoff);
+      if (jankoFilter && sharedAudioCtx) {
+        jankoFilter.frequency.setValueAtTime(Number(jankoCutoff.value), sharedAudioCtx.currentTime);
+      }
+      drawTrefoilFrame();
+    });
+  }
+
+  if (jankoEcho) {
+    syncRangeProgress(jankoEcho);
+    jankoEcho.addEventListener("input", () => {
+      jankoEchoVal.textContent = jankoEcho.value;
+      syncRangeProgress(jankoEcho);
+      if (jankoFeedback && sharedAudioCtx) {
+        jankoFeedback.gain.setValueAtTime(Number(jankoEcho.value) / 100, sharedAudioCtx.currentTime);
+      }
+    });
+  }
+
+  if (jankoVol) {
+    syncRangeProgress(jankoVol);
+    jankoVol.addEventListener("input", () => {
+      jankoVolVal.textContent = jankoVol.value;
+      syncRangeProgress(jankoVol);
+      if (jankoMaster && sharedAudioCtx) {
+        jankoMaster.gain.setValueAtTime(Number(jankoVol.value) / 100, sharedAudioCtx.currentTime);
+      }
+    });
+  }
+
+  wireCopyButton("copy-draft-02-btn", "social-draft-02", "copy-feedback-02");
+  drawTrefoilFrame();
+  if (!scopePaused) animateScope();
+
+  /* =========================================================
+     3. Issue #01: CHROMATONE-84 Typographic Chiptune Synth
+     ========================================================= */
   const PRESETS = {
     carol: `const carol = [1984, "chimes", "phosphor"];\nfor (let step of carol) {\n  emit(step, "mint"); // magic inside the brick\n}`,
     shell: `function shellvetica(glyph) {\n  if (glyph === 84) return "copper";\n  return glyph + 12;\n}`,
     lattice: `let pulse = 0;\nwhile (pulse < 16) {\n  yield "botany" + pulse;\n  pulse = pulse + 1;\n}`
   };
 
-  const SCALE_HZ = [
-    261.63, 293.66, 329.63, 392.00, 440.00,
-    523.25, 587.33, 659.25, 783.99, 880.00
-  ];
-
-  const KEYWORDS = new Set([
-    "const", "let", "var", "for", "of", "in", "if",
-    "else", "return", "function", "while", "yield"
-  ]);
+  const SCALE_HZ = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0];
+  const KEYWORDS = new Set(["const", "let", "var", "for", "of", "in", "if", "else", "return", "function", "while", "yield"]);
 
   const codeInput = document.getElementById("code-input");
   const chromaStage = document.getElementById("chroma-stage");
@@ -27,11 +421,7 @@
   const playBtn = document.getElementById("play-btn");
   const stepBtn = document.getElementById("step-btn");
   const synthStatus = document.getElementById("synth-status");
-  const copyDraftBtn = document.getElementById("copy-draft-btn");
-  const socialDraft = document.getElementById("social-draft");
-  const copyFeedback = document.getElementById("copy-feedback");
 
-  let audioCtx = null;
   let timerId = null;
   let isPlaying = false;
   let currentStep = 0;
@@ -53,7 +443,26 @@
     return result;
   }
 
+  function getPlayableTokens() {
+    return tokens.filter((t) => t.playable);
+  }
+
+  function renderStepStrip() {
+    if (!stepStrip) return;
+    const playable = getPlayableTokens();
+    const cells = [];
+    for (let i = 0; i < 16; i += 1) {
+      const cell = document.createElement("div");
+      cell.className = "step-cell";
+      const tok = playable.length ? playable[i % playable.length] : null;
+      cell.textContent = tok ? tok.value.slice(0, 3) : "--";
+      cells.push(cell);
+    }
+    stepStrip.replaceChildren(...cells);
+  }
+
   function renderTokens() {
+    if (!codeInput || !chromaStage) return;
     tokens = tokenize(codeInput.value);
     const codeEl = document.createElement("code");
     let playIdx = 0;
@@ -71,23 +480,6 @@
     renderStepStrip();
   }
 
-  function getPlayableTokens() {
-    return tokens.filter((t) => t.playable);
-  }
-
-  function renderStepStrip() {
-    const playable = getPlayableTokens();
-    const cells = [];
-    for (let i = 0; i < 16; i += 1) {
-      const cell = document.createElement("div");
-      cell.className = "step-cell";
-      const tok = playable.length ? playable[i % playable.length] : null;
-      cell.textContent = tok ? tok.value.slice(0, 3) : "--";
-      cells.push(cell);
-    }
-    stepStrip.replaceChildren(...cells);
-  }
-
   function tokenToFreq(tok) {
     let hash = 0;
     for (let i = 0; i < tok.value.length; i += 1) {
@@ -100,16 +492,10 @@
   }
 
   function playNote(tok) {
-    if (!audioCtx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioCtx();
-    }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
     const vol = Number(volRange.value) / 100;
     const freq = tokenToFreq(tok);
 
@@ -120,7 +506,7 @@
     gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.16);
 
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.17);
     return freq;
@@ -139,7 +525,7 @@
 
     const stripCells = stepStrip.querySelectorAll(".step-cell");
     stripCells.forEach((c, i) => {
-      c.classList.toggle("is-current", i === (currentStep % 16));
+      c.classList.toggle("is-current", i === currentStep % 16);
     });
 
     synthStatus.textContent = `Step ${(currentStep % 16) + 1}: token "${tok.value}" -> ${freq.toFixed(1)} Hz (${waveSelect.value})`;
@@ -149,7 +535,7 @@
   function startPlayback() {
     if (isPlaying) return;
     isPlaying = true;
-    playBtn.setAttribute("aria-pressed", "true");
+    playBtn.classList.add("is-running");
     playBtn.textContent = "Stop Chip";
     const intervalMs = Math.round((60 / Number(tempoRange.value)) * 500);
     advanceStep();
@@ -158,73 +544,69 @@
 
   function stopPlayback() {
     isPlaying = false;
-    playBtn.setAttribute("aria-pressed", "false");
-    playBtn.textContent = "Play Chip";
+    if (playBtn) {
+      playBtn.classList.remove("is-running");
+      playBtn.textContent = "Play Chip";
+    }
     if (timerId !== null) {
       window.clearInterval(timerId);
       timerId = null;
     }
-    synthStatus.textContent = "Stopped.";
+    if (synthStatus) synthStatus.textContent = "Stopped.";
   }
 
-  function syncRangeProgress(input) {
-    if (!CSS.supports("accent-color", "auto")) {
-      const min = Number(input.min || 0);
-      const max = Number(input.max || 100);
-      const pct = ((Number(input.value) - min) / (max - min)) * 100;
-      input.style.setProperty("--progress", `${pct}%`);
-    }
+  if (playBtn) {
+    playBtn.addEventListener("click", () => {
+      if (isPlaying) stopPlayback();
+      else startPlayback();
+    });
   }
 
-  playBtn.addEventListener("click", () => {
-    if (isPlaying) stopPlayback();
-    else startPlayback();
-  });
-
-  stepBtn.addEventListener("click", () => {
-    stopPlayback();
-    advanceStep();
-  });
-
-  codeInput.addEventListener("input", () => {
-    currentStep = 0;
-    renderTokens();
-  });
-
-  presetSelect.addEventListener("change", () => {
-    stopPlayback();
-    codeInput.value = PRESETS[presetSelect.value] || PRESETS.carol;
-    currentStep = 0;
-    renderTokens();
-    const label = presetSelect.options[presetSelect.selectedIndex]?.text || presetSelect.value;
-    synthStatus.textContent = `Loaded preset "${label}". Press Play Chip or Step One Note.`;
-  });
-
-  tempoRange.addEventListener("input", () => {
-    tempoVal.textContent = tempoRange.value;
-    syncRangeProgress(tempoRange);
-    if (isPlaying) {
+  if (stepBtn) {
+    stepBtn.addEventListener("click", () => {
       stopPlayback();
-      startPlayback();
-    }
-  });
+      advanceStep();
+    });
+  }
 
-  volRange.addEventListener("input", () => {
-    volVal.textContent = volRange.value;
+  if (codeInput) {
+    codeInput.addEventListener("input", () => {
+      currentStep = 0;
+      renderTokens();
+    });
+  }
+
+  if (presetSelect) {
+    presetSelect.addEventListener("change", () => {
+      stopPlayback();
+      codeInput.value = PRESETS[presetSelect.value] || PRESETS.carol;
+      currentStep = 0;
+      renderTokens();
+      const label = presetSelect.options[presetSelect.selectedIndex]?.text || presetSelect.value;
+      synthStatus.textContent = `Loaded preset "${label}". Press Play Chip or Step One Note.`;
+    });
+  }
+
+  if (tempoRange) {
+    syncRangeProgress(tempoRange);
+    tempoRange.addEventListener("input", () => {
+      tempoVal.textContent = tempoRange.value;
+      syncRangeProgress(tempoRange);
+      if (isPlaying) {
+        stopPlayback();
+        startPlayback();
+      }
+    });
+  }
+
+  if (volRange) {
     syncRangeProgress(volRange);
-  });
+    volRange.addEventListener("input", () => {
+      volVal.textContent = volRange.value;
+      syncRangeProgress(volRange);
+    });
+  }
 
-  copyDraftBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(socialDraft.value);
-      copyFeedback.textContent = "Copied post to clipboard.";
-    } catch {
-      socialDraft.select();
-      copyFeedback.textContent = "Selected text—press Ctrl+C to copy.";
-    }
-  });
-
-  syncRangeProgress(tempoRange);
-  syncRangeProgress(volRange);
+  wireCopyButton("copy-draft-btn", "social-draft", "copy-feedback");
   renderTokens();
 })();
