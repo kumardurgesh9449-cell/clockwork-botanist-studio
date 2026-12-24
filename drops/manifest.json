@@ -7,6 +7,18 @@
   },
   "issues": [
     {
+      "id": "2026-12-24-issue-04",
+      "number": 4,
+      "date": "2026-12-24",
+      "title": "Harmonic Bell-Forge 04",
+      "artifact": "Blender 5.3.1 3D Turntable Video (ffmpeg + Python WAV) & GLB",
+      "cover": "drops/2026-12-24-issue-04/cover.png",
+      "video": "drops/2026-12-24-issue-04/turntable.mp4",
+      "glb": "drops/2026-12-24-issue-04/resonator_bell.glb",
+      "post": "drops/2026-12-24-issue-04/post.md",
+      "signals": []
+    },
+    {
       "id": "2026-12-24-issue-03",
       "number": 3,
       "date": "2026-12-24",

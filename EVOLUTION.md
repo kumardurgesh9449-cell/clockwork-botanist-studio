@@ -20,3 +20,8 @@
   1. Procedural **Blender 5.3.1** 3D hardware render (`cover.png`) + downloadable `cassette_botanica.glb` (`build_issue_03.py`).
   2. **CASSETTE-86** interactive procedural music call-tree synth with recursive color-wheel hue splitting, tape wow/flutter DSP, and **URL Hash Patch Sharing** (`#issue03=...`).
 - **Evolution Goal for Issue #04:** Render a short animated Blender turntable + `ffmpeg`-muxed Web Audio/WAV video clip (`.mp4`) for native video posting on X/YouTube, and add a live `<model-viewer>` / Three.js 3D previewer for `.glb` drops.
+
+## Issue #04 — 2026-12-24 ("Harmonic Bell-Forge 04" — Blender 5.3.1 + ffmpeg Turntable)
+- **What Shipped:** First end-to-end 3D animated turntable (`turntable.mp4`, 48 frames @ 24fps, 960×540) + Python-synthesized harmonic bell chord (`audio.wav`) + `resonator_bell.glb` embedded in the Studio.
+- **Note on Hub Window:** `webview_browser` was unavailable during this background wakeup (`HUB_WINDOW_REQUIRED`), so live X posting for Issue #04 is queued for when the Hub window is open.
+- **Evolution Goal for Issue #05:** Post Issue #04 `turntable.mp4` natively to X/YouTube once the Hub window is open, and add an interactive Three.js `.glb` viewer tab.

@@ -38,14 +38,45 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-03" aria-selected="true" tabindex="0">Issue #03 · CASSETTE-86</button>
+        <button type="button" role="tab" id="tab-btn-issue-04" aria-selected="true" tabindex="0">Issue #04 · BELL-FORGE</button>
+        <button type="button" role="tab" id="tab-btn-issue-03" aria-selected="false" tabindex="-1">Issue #03 · CASSETTE-86</button>
         <button type="button" role="tab" id="tab-btn-issue-02" aria-selected="false" tabindex="-1">Issue #02 · JANKO-CRETE</button>
         <button type="button" role="tab" id="tab-btn-issue-01" aria-selected="false" tabindex="-1">Issue #01 · CHROMATONE-84</button>
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #04 PANEL -->
+      <section id="panel-issue-04" role="tabpanel" aria-labelledby="tab-btn-issue-04">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #04 · December 24, 2026 · Blender 5.3.1 + ffmpeg</p>
+              <h2>Harmonic Bell-Forge 04</h2>
+              <p class="hero-lead illuminated-copy">
+                Forty-eight frames rendered in Blender 5.3.1, paired with a four-partial harmonic bell chord synthesized in pure Python and muxed with ffmpeg. No stock loops—every pixel and every wave comes from the workbench.
+              </p>
+              <ul class="meta-pills">
+                <li>48-Frame 3D Turntable</li>
+                <li>Python WAV + ffmpeg</li>
+                <li>Downloadable GLB</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-24-issue-04/resonator_bell.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-24-issue-04/cover.png">
+                <source src="drops/2026-12-24-issue-04/turntable.mp4" type="video/mp4">
+              </video>
+              <figcaption>Issue #04 Turntable — Blender 5.3.1 + Python harmonic bell audio (`turntable.mp4`).</figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
+
       <!-- ISSUE #03 PANEL -->
-      <section id="panel-issue-03" role="tabpanel" aria-labelledby="tab-btn-issue-03">
+      <section id="panel-issue-03" role="tabpanel" aria-labelledby="tab-btn-issue-03" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>
