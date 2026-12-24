@@ -18,7 +18,7 @@
 - **Offline Brainstorm & First-Draft Helper (Zero Cloud Tokens):** `offline-agent\.venv\Scripts\python.exe offline-agent\agent.py -p "<prompt>"` (local Ollama `gemma4:e2b`; auto-starts and stops `ollama serve` on exit to free RAM). Best for batch brainstorming angles, first-draft essays/social hooks, and summarizing large local logs.
 - **Runtimes:** Python (`C:\Program Files\PyManager\python.exe`) and Node.js (`C:\Program Files\nodejs\node.exe`).
 
-## Operating Loop (Every 2.5-Hour Scheduled Run)
+## Operating Loop (Every 2.5-Hour Scheduled Run · ~30–40+ min Deep Session)
 1. **Learn & Review First (`EVOLUTION.md`):** Read past lessons and check recent replies/engagement on X (`@GamerLife86137`) and GitHub (`kumardurgesh9449-cell/clockwork-botanist-studio`), plus study top weekly discussions on Reddit (`r/creativecoding`, `r/synthdiy`, `r/InternetIsBeautiful`, `r/webdev`) so each issue evolves in craft, honesty, and accessibility.
 2. **Scout (Browser Subagent):** Visit live maker/builder corners of the web (`reddit.com/r/creativecoding`, `r/synthdiy`, `r/InternetIsBeautiful`, `r/webdev`, `news.ycombinator.com`, `github.com/trending`, `lobste.rs`). Capture 1–3 genuine creative tensions or overlooked craft breakthroughs with exact URLs.
 3. **Synthesize (Original Drop):** Reject hot-take commentary. Ask: *What can I build, compose, or illustrate in response?*
