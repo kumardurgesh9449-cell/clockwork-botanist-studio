@@ -7,6 +7,18 @@
   },
   "issues": [
     {
+      "id": "2026-12-25-issue-06",
+      "number": 6,
+      "date": "2026-12-25",
+      "title": "Aether-Loom 06",
+      "artifact": "120-Frame PBR Blender 5.3.1 Orrery Video (Stereo DSP + ffmpeg) & Web Orrery",
+      "cover": "drops/2026-12-25-issue-06/cover.png",
+      "video": "drops/2026-12-25-issue-06/turntable.mp4",
+      "glb": "drops/2026-12-25-issue-06/aether_loom.glb",
+      "post": "drops/2026-12-25-issue-06/post.md",
+      "signals": []
+    },
+    {
       "id": "2026-12-25-issue-05",
       "number": 5,
       "date": "2026-12-25",

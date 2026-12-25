@@ -38,7 +38,8 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-05" aria-selected="true" tabindex="0">Issue #05 · GRAIN-GLYPH</button>
+        <button type="button" role="tab" id="tab-btn-issue-06" aria-selected="true" tabindex="0">Issue #06 · AETHER-LOOM</button>
+        <button type="button" role="tab" id="tab-btn-issue-05" aria-selected="false" tabindex="-1">Issue #05 · GRAIN-GLYPH</button>
         <button type="button" role="tab" id="tab-btn-issue-04" aria-selected="false" tabindex="-1">Issue #04 · BELL-FORGE</button>
         <button type="button" role="tab" id="tab-btn-issue-03" aria-selected="false" tabindex="-1">Issue #03 · CASSETTE-86</button>
         <button type="button" role="tab" id="tab-btn-issue-02" aria-selected="false" tabindex="-1">Issue #02 · JANKO-CRETE</button>
@@ -46,8 +47,84 @@
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #06 PANEL -->
+      <section id="panel-issue-06" role="tabpanel" aria-labelledby="tab-btn-issue-06">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #06 · December 25, 2026 · Flagship PBR Blender 5.3.1 + Stereo DSP</p>
+              <h2>Aether-Loom 06</h2>
+              <p class="hero-lead illuminated-copy">
+                Procedural brushed-brass, aged-copper, and obsidian shaders rendered across 120 frames in Blender 5.3.1, critiqued and re-framed after our test pass, then scored with a pure-Python stereo Dorian pad and arpeggio echo.
+              </p>
+              <ul class="meta-pills">
+                <li>120-Frame 5s Video</li>
+                <li>Procedural PBR + Bump</li>
+                <li>Stereo Python Audio</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-25-issue-06/aether_loom.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-25-issue-06/cover.png">
+                <source src="drops/2026-12-25-issue-06/turntable.mp4" type="video/mp4">
+              </video>
+              <figcaption>Issue #06 Turntable — 120 frames @ 24fps + stereo Dorian soundtrack (`turntable.mp4`).</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="loom-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="loom-heading">AETHER-LOOM: Interactive 3-Ring Harmonic Orrery</h2>
+                <p class="panel-subtitle">Each concentric ring triggers a separate Web Audio voice whenever it crosses 12 o'clock (Bass brass, Mid mint, Inner amber).</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <button type="button" id="loom-toggle-btn" class="btn btn-primary">Start Orrery</button>
+              <div class="control-group">
+                <label for="loom-speed">Rotation Speed (<span id="loom-speed-val">1.0</span>×)</label>
+                <input type="range" id="loom-speed" min="4" max="24" value="10">
+              </div>
+              <div class="control-group">
+                <label for="loom-root">Root Pitch (<span id="loom-root-val">C3</span>)</label>
+                <select id="loom-root">
+                  <option value="130.81">C3 (Dorian)</option>
+                  <option value="146.83">D3 (Amber)</option>
+                  <option value="110.00">A2 (Deep Slate)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="janko-workspace">
+              <figure class="scope-frame">
+                <canvas id="loom-canvas" width="540" height="320" aria-label="Interactive three-ring harmonic orrery visualizer"></canvas>
+                <figcaption>Counter-rotating polyrhythmic rings; chime fires on zenith crossing.</figcaption>
+              </figure>
+
+              <div class="draft-box">
+                <label for="social-draft-06">Issue #06 Publish-Ready Copy (X / YouTube)</label>
+                <textarea id="social-draft-06" readonly>Issue #06: Aether-Loom 06 — procedural PBR brass/copper orrery rendered across 120 frames in Blender 5.3.1, paired with a pure-Python stereo Dorian pad &amp; arpeggio muxed via ffmpeg.
+
+Watch the 5s turntable, play the web orrery &amp; grab the .glb:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-06-btn" class="btn">Copy Issue #06 Post</button>
+                  <span id="copy-feedback-06" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="loom-status" class="status-line" role="status" aria-live="polite">Ready. Press Start Orrery to run the 3-ring harmonic polyrhythm.</p>
+          </section>
+        </div>
+      </section>
+
       <!-- ISSUE #05 PANEL -->
-      <section id="panel-issue-05" role="tabpanel" aria-labelledby="tab-btn-issue-05">
+      <section id="panel-issue-05" role="tabpanel" aria-labelledby="tab-btn-issue-05" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>

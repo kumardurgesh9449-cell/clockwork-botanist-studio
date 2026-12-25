@@ -982,4 +982,135 @@
 
   wireCopyButton("copy-draft-05-btn", "social-draft-05", "copy-feedback-05");
   drawGrainPad();
+
+  /* =========================================================
+     6. Issue #06: AETHER-LOOM 3-Ring Harmonic Orrery Synth
+     ========================================================= */
+  const loomCanvas = document.getElementById("loom-canvas");
+  const loomToggleBtn = document.getElementById("loom-toggle-btn");
+  const loomSpeed = document.getElementById("loom-speed");
+  const loomSpeedVal = document.getElementById("loom-speed-val");
+  const loomRoot = document.getElementById("loom-root");
+  const loomRootVal = document.getElementById("loom-root-val");
+  const loomStatus = document.getElementById("loom-status");
+
+  const LOOM_RINGS = [
+    { name: "Brass", r: 118, ratio: 1.0, rate: 0.013, angle: 0.3, color: "#e69d45", lastRev: 0 },
+    { name: "Mint", r: 84, ratio: 1.5, rate: -0.021, angle: 1.4, color: "#52e5b2", lastRev: 0 },
+    { name: "Amber", r: 52, ratio: 2.0, rate: 0.032, angle: 2.8, color: "#ffd166", lastRev: 0 }
+  ];
+
+  let loomRunning = false;
+  let loomRaf = null;
+
+  function triggerLoomChime(ring) {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const base = Number(loomRoot?.value || 130.81);
+    const freq = base * ring.ratio;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = ring.name === "Brass" ? "triangle" : "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.95);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.98);
+    if (loomStatus) {
+      loomStatus.textContent = `${ring.name} ring crossed zenith -> ${freq.toFixed(1)} Hz`;
+    }
+  }
+
+  function drawLoom() {
+    if (!loomCanvas) return;
+    const c = loomCanvas.getContext("2d");
+    if (!c) return;
+    const w = loomCanvas.width;
+    const h = loomCanvas.height;
+    const cx = w / 2;
+    const cy = h / 2;
+
+    c.fillStyle = "#080a0d";
+    c.fillRect(0, 0, w, h);
+
+    // Zenith marker
+    c.strokeStyle = "#2b3847";
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(cx, 12);
+    c.lineTo(cx, cy);
+    c.stroke();
+
+    LOOM_RINGS.forEach((ring) => {
+      c.beginPath();
+      c.arc(cx, cy, ring.r, 0, Math.PI * 2);
+      c.strokeStyle = ring.color;
+      c.lineWidth = 2;
+      c.stroke();
+
+      const bx = cx + Math.cos(ring.angle - Math.PI / 2) * ring.r;
+      const by = cy + Math.sin(ring.angle - Math.PI / 2) * ring.r;
+      c.beginPath();
+      c.arc(bx, by, 7, 0, Math.PI * 2);
+      c.fillStyle = ring.color;
+      c.fill();
+    });
+
+    // Crystal core
+    c.beginPath();
+    c.arc(cx, cy, 14, 0, Math.PI * 2);
+    c.fillStyle = "#52e5b2";
+    c.fill();
+  }
+
+  function stepLoom() {
+    if (!loomRunning) {
+      loomRaf = null;
+      return;
+    }
+    const mult = Number(loomSpeed?.value || 10) / 10;
+    LOOM_RINGS.forEach((ring) => {
+      ring.angle += ring.rate * mult;
+      const rev = Math.floor(Math.abs(ring.angle) / (Math.PI * 2));
+      if (rev !== ring.lastRev) {
+        ring.lastRev = rev;
+        triggerLoomChime(ring);
+      }
+    });
+    drawLoom();
+    loomRaf = window.requestAnimationFrame(stepLoom);
+  }
+
+  if (loomToggleBtn) {
+    loomToggleBtn.addEventListener("click", () => {
+      loomRunning = !loomRunning;
+      loomToggleBtn.textContent = loomRunning ? "Stop Orrery" : "Start Orrery";
+      loomToggleBtn.classList.toggle("is-running", loomRunning);
+      if (loomRunning && !loomRaf) {
+        stepLoom();
+      } else if (!loomRunning && loomStatus) {
+        loomStatus.textContent = "Orrery stopped.";
+      }
+    });
+  }
+
+  if (loomSpeed) {
+    syncRangeProgress(loomSpeed);
+    loomSpeed.addEventListener("input", () => {
+      loomSpeedVal.textContent = (Number(loomSpeed.value) / 10).toFixed(1);
+      syncRangeProgress(loomSpeed);
+    });
+  }
+
+  if (loomRoot) {
+    loomRoot.addEventListener("change", () => {
+      if (loomRootVal) loomRootVal.textContent = loomRoot.options[loomRoot.selectedIndex]?.text.split(" ")[0] || "C3";
+    });
+  }
+
+  wireCopyButton("copy-draft-06-btn", "social-draft-06", "copy-feedback-06");
+  drawLoom();
 })();

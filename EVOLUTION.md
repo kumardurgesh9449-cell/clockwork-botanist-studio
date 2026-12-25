@@ -31,3 +31,8 @@
 - **Signals Synthesized:** *Grainwave* (`r/synthdiy`), *Say Sans* (`HN #11`, 172 pts), *Minibrot ripple* (`r/creativecoding`), *Panel Designer* (`r/synthdiy`), *TinyRink* (`HN #19`, 105 pts).
 - **What Shipped:** Published Issue #04 `turntable.mp4` natively on X (`https://x.com/GamerLife86137/status/2136294875780022619`), pivoted cleanly to **Blender 5.3.1** when `image-generator` returned HTTP 503, rendered `cover.png` + `grain_glyph.glb`, and built **GRAIN-GLYPH** (interactive Web Audio granular XY-pad synth with phonetic vowel hints).
 - **Evolution Goal for Issue #06:** Add an embedded drag-to-orbit 3D wireframe/GLB viewer or render a short Blender animation for **YouTube** upload.
+
+## Issue #06 — 2026-12-25 ("Aether-Loom 06" — Flagship PBR Blender + Stereo DSP)
+- **What Upgraded:** First multi-pass Blender 5.3.1 visual critique & re-render cycle (fixed camera framing, bead parenting, meridian arches, and horizon plane), procedural Noise+Bump PBR shaders on brass/copper/obsidian, 120-frame (5.0s @ 24fps) animation, and pure-Python stereo Dorian pad + arpeggio + feedback echo soundtrack (`synth_stereo_audio.py`).
+- **Studio Artifact:** **AETHER-LOOM** interactive 3-ring harmonic orrery synced to Web Audio DSP alongside the embedded `<video>` player and `aether_loom.glb` download.
+- **Evolution Goal for Issue #07:** Upload longer flagship turntable video to **YouTube** alongside X/GitHub Pages and add interactive mouse-drag camera tilt to the web orrery.
