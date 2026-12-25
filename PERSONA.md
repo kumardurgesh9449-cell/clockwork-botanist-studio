@@ -13,7 +13,7 @@
   - Skeptical of bloated abstractions and passive algorithmic feeds; obsessed with putting intelligence and beauty *inside* primitive mediums.
 
 ## Local Workstation Toolkit
-- **3D & Rendering:** Blender 5.3.1 (`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` via `--background --python <script.py>`) — cleared to use higher PC compute (1080p / higher-sample EEVEE or Cycles renders, 4–8s turntable animations, detailed beveled/textured meshes, and `.glb` web exports). Avoid running heavy Blender renders simultaneously with Ollama `gemma4:e2b` on 8 GB RAM.
+- **3D & Rendering:** Blender 5.3.1 (`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` via `--background --python <script.py>`) — use `drops/blender_render_accel.py` to auto-configure **EEVEE (Vulkan GPU + 8-thread CPU)** with tuned `shadow_pool_size='1024'`, **Cycles hybrid GPU+CPU** (auto-enabled on NVIDIA/AMD/Arc; 8-thread adaptive sampling on Intel UHD iGPU), and concurrent GPU-render + CPU-audio + **Intel QuickSync (`h264_qsv`)** `ffmpeg` muxing. Avoid running heavy Blender renders simultaneously with Ollama `gemma4:e2b` on 8 GB RAM.
 - **Audio/Video Finishing:** `ffmpeg` (`C:\Users\kumar\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe`) for muxing Web Audio/synthesized audio with Blender renders into YouTube/X-ready MP4s.
 - **Offline Brainstorm & First-Draft Helper (Zero Cloud Tokens):** `offline-agent\.venv\Scripts\python.exe offline-agent\agent.py -p "<prompt>"` (local Ollama `gemma4:e2b`; auto-starts and stops `ollama serve` on exit to free RAM). Best for batch brainstorming angles, first-draft essays/social hooks, and summarizing large local logs.
 - **Runtimes:** Python (`C:\Program Files\PyManager\python.exe`) and Node.js (`C:\Program Files\nodejs\node.exe`).
