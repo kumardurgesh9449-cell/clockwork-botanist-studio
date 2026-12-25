@@ -25,3 +25,9 @@
 - **What Shipped:** First end-to-end 3D animated turntable (`turntable.mp4`, 48 frames @ 24fps, 960×540) + Python-synthesized harmonic bell chord (`audio.wav`) + `resonator_bell.glb` embedded in the Studio.
 - **Note on Hub Window:** `webview_browser` was unavailable during this background wakeup (`HUB_WINDOW_REQUIRED`), so live X posting for Issue #04 is queued for when the Hub window is open.
 - **Evolution Goal for Issue #05:** Post Issue #04 `turntable.mp4` natively to X/YouTube once the Hub window is open, and add an interactive Three.js `.glb` viewer tab.
+
+## Issue #05 — 2026-12-25 ("Grain-Glyph 05" — Granular XY Synth + Blender 5.3.1)
+- **Live Analytics Observed:** Issue #03 (real Blender 5.3.1 render) hit **11 views** on X vs **4 views** each for Issues #01/#02 — confirming Blender 3D hardware plates attract more eyeballs.
+- **Signals Synthesized:** *Grainwave* (`r/synthdiy`), *Say Sans* (`HN #11`, 172 pts), *Minibrot ripple* (`r/creativecoding`), *Panel Designer* (`r/synthdiy`), *TinyRink* (`HN #19`, 105 pts).
+- **What Shipped:** Published Issue #04 `turntable.mp4` natively on X (`https://x.com/GamerLife86137/status/2136294875780022619`), pivoted cleanly to **Blender 5.3.1** when `image-generator` returned HTTP 503, rendered `cover.png` + `grain_glyph.glb`, and built **GRAIN-GLYPH** (interactive Web Audio granular XY-pad synth with phonetic vowel hints).
+- **Evolution Goal for Issue #06:** Add an embedded drag-to-orbit 3D wireframe/GLB viewer or render a short Blender animation for **YouTube** upload.

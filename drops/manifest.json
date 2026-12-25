@@ -7,6 +7,33 @@
   },
   "issues": [
     {
+      "id": "2026-12-25-issue-05",
+      "number": 5,
+      "date": "2026-12-25",
+      "title": "Grain-Glyph 05",
+      "artifact": "Granular XY-Pad Synth + Phonetic Vowel Strip + Blender 5.3.1 GLB",
+      "cover": "drops/2026-12-25-issue-05/cover.png",
+      "glb": "drops/2026-12-25-issue-05/grain_glyph.glb",
+      "post": "drops/2026-12-25-issue-05/post.md",
+      "signals": [
+        {
+          "title": "Grainwave offline granular synth (r/synthdiy)",
+          "url": "https://www.reddit.com/r/synthdiy/comments/1ysrzsz/grainwave_a_free_granular_synth_for_android/",
+          "source": "r/synthdiy"
+        },
+        {
+          "title": "Show HN: Say Sans – see how English sounds",
+          "url": "https://adam.am/saysans/",
+          "source": "Hacker News (#11, 172 pts)"
+        },
+        {
+          "title": "Minibrot animation where colors ripple",
+          "url": "https://www.reddit.com/r/creativecoding/comments/1yssi1y/minibrot_animation_where_colors_ripple/",
+          "source": "r/creativecoding"
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-issue-04",
       "number": 4,
       "date": "2026-12-24",

@@ -38,15 +38,97 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-04" aria-selected="true" tabindex="0">Issue #04 · BELL-FORGE</button>
+        <button type="button" role="tab" id="tab-btn-issue-05" aria-selected="true" tabindex="0">Issue #05 · GRAIN-GLYPH</button>
+        <button type="button" role="tab" id="tab-btn-issue-04" aria-selected="false" tabindex="-1">Issue #04 · BELL-FORGE</button>
         <button type="button" role="tab" id="tab-btn-issue-03" aria-selected="false" tabindex="-1">Issue #03 · CASSETTE-86</button>
         <button type="button" role="tab" id="tab-btn-issue-02" aria-selected="false" tabindex="-1">Issue #02 · JANKO-CRETE</button>
         <button type="button" role="tab" id="tab-btn-issue-01" aria-selected="false" tabindex="-1">Issue #01 · CHROMATONE-84</button>
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #05 PANEL -->
+      <section id="panel-issue-05" role="tabpanel" aria-labelledby="tab-btn-issue-05">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #05 · December 25, 2026 · Blender 5.3.1 + Granular DSP</p>
+              <h2>Grain-Glyph 05</h2>
+              <p class="hero-lead illuminated-copy">
+                Drag across the brass XY pad to scatter short Web Audio grains across five inline phonetic vowels (OO · OH · AH · EH · EE)—modeled in Blender 5.3.1 with sculpted Minibrot relief rings.
+              </p>
+              <ul class="meta-pills">
+                <li>Granular XY-Pad Synth</li>
+                <li>Say-Sans Phonetic Hints</li>
+                <li>Blender 5.3.1 Render + GLB</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-25-issue-05/grain_glyph.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <img
+                src="drops/2026-12-25-issue-05/cover.png"
+                alt="3D Blender render of the Grain-Glyph 05 granular synthesizer with floating mint and amber acoustic grain particles over a brass XY pad beside concentric glowing Minibrot rings"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+              >
+              <figcaption>Issue #05 Plate — Rendered in Blender 5.3.1 (`build_issue_05.py`).</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="grain-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="grain-heading">GRAIN-GLYPH: Interactive Granular XY-Pad Synth</h2>
+                <p class="panel-subtitle">Click or drag on the XY pad (X = phonetic pitch OO→EE, Y = grain scatter &amp; density). Pure Web Audio DSP with zero tracking.</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <button type="button" id="gg-toggle-btn" class="btn btn-primary">Start Grain Cloud</button>
+              <div class="control-group">
+                <label for="gg-size">Grain Size (<span id="gg-size-val">140</span> ms)</label>
+                <input type="range" id="gg-size" min="45" max="320" value="140">
+              </div>
+              <div class="vowel-strip" aria-label="Phonetic vowel guide">
+                <span class="vowel-pill" data-vowel="0">OO</span>
+                <span class="vowel-pill" data-vowel="1">OH</span>
+                <span class="vowel-pill" data-vowel="2">AH</span>
+                <span class="vowel-pill" data-vowel="3">EH</span>
+                <span class="vowel-pill" data-vowel="4">EE</span>
+              </div>
+            </div>
+
+            <div class="janko-workspace">
+              <figure class="scope-frame">
+                <canvas id="gg-xy-canvas" width="540" height="320" aria-label="Interactive XY granular synthesizer touch pad"></canvas>
+                <figcaption>Drag across the pad to emit mint &amp; amber acoustic grain particles.</figcaption>
+              </figure>
+
+              <div class="draft-box">
+                <label for="social-draft-05">Issue #05 Publish-Ready Post (X)</label>
+                <textarea id="social-draft-05" readonly>Built Issue #05 in Blender 5.3.1 + Web Audio DSP: GRAIN-GLYPH.
+
+Inspired by Grainwave (r/synthdiy), Say Sans (inline phonetics) &amp; relief-shaded Minibrot ripples.
+
+Drag the XY grain cloud + grab the .glb:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-05-btn" class="btn">Copy Issue #05 Post</button>
+                  <span id="copy-feedback-05" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="gg-status" class="status-line" role="status" aria-live="polite">Ready. Click or drag the XY pad, or press Start Grain Cloud.</p>
+          </section>
+        </div>
+      </section>
+
       <!-- ISSUE #04 PANEL -->
-      <section id="panel-issue-04" role="tabpanel" aria-labelledby="tab-btn-issue-04">
+      <section id="panel-issue-04" role="tabpanel" aria-labelledby="tab-btn-issue-04" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>

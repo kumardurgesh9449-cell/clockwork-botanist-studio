@@ -806,4 +806,180 @@
 
   wireCopyButton("copy-draft-03-btn", "social-draft-03", "copy-feedback-03");
   drawCallTree();
+
+  /* =========================================================
+     5. Issue #05: GRAIN-GLYPH Granular XY-Pad Synth
+     ========================================================= */
+  const ggCanvas = document.getElementById("gg-xy-canvas");
+  const ggToggleBtn = document.getElementById("gg-toggle-btn");
+  const ggSize = document.getElementById("gg-size");
+  const ggSizeVal = document.getElementById("gg-size-val");
+  const ggStatus = document.getElementById("gg-status");
+  const vowelPills = Array.from(document.querySelectorAll(".vowel-pill"));
+
+  const VOWELS = [
+    { name: "OO", baseHz: 196, formantHz: 340 },
+    { name: "OH", baseHz: 220, formantHz: 520 },
+    { name: "AH", baseHz: 261.63, formantHz: 780 },
+    { name: "EH", baseHz: 329.63, formantHz: 1450 },
+    { name: "EE", baseHz: 392, formantHz: 2250 }
+  ];
+
+  let ggX = 0.5;
+  let ggY = 0.5;
+  let ggTimer = null;
+  let ggDragging = false;
+  const ggParticles = [];
+
+  function drawGrainPad() {
+    if (!ggCanvas) return;
+    const ctx2d = ggCanvas.getContext("2d");
+    if (!ctx2d) return;
+    const w = ggCanvas.width;
+    const h = ggCanvas.height;
+
+    ctx2d.fillStyle = "#080a0d";
+    ctx2d.fillRect(0, 0, w, h);
+
+    // Subtle Minibrot-inspired concentric guide rings
+    ctx2d.strokeStyle = "#19262d";
+    ctx2d.lineWidth = 1;
+    for (let r = 1; r <= 4; r += 1) {
+      ctx2d.beginPath();
+      ctx2d.arc(ggX * w, ggY * h, r * 28, 0, Math.PI * 2);
+      ctx2d.stroke();
+    }
+
+    // Active crosshair
+    ctx2d.strokeStyle = "#314652";
+    ctx2d.beginPath();
+    ctx2d.moveTo(ggX * w, 0);
+    ctx2d.lineTo(ggX * w, h);
+    ctx2d.moveTo(0, ggY * h);
+    ctx2d.lineTo(w, ggY * h);
+    ctx2d.stroke();
+
+    // Render recent grains
+    for (let i = ggParticles.length - 1; i >= 0; i -= 1) {
+      const p = ggParticles[i];
+      ctx2d.beginPath();
+      ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx2d.fillStyle = p.color;
+      ctx2d.fill();
+      p.life -= 0.05;
+      if (p.life <= 0) ggParticles.splice(i, 1);
+    }
+
+    // Cursor node
+    ctx2d.beginPath();
+    ctx2d.arc(ggX * w, ggY * h, 8, 0, Math.PI * 2);
+    ctx2d.fillStyle = "#52e5b2";
+    ctx2d.fill();
+  }
+
+  function emitGrain() {
+    const vIdx = Math.min(VOWELS.length - 1, Math.floor(ggX * VOWELS.length));
+    const vowel = VOWELS[vIdx];
+    vowelPills.forEach((el, idx) => el.classList.toggle("is-active", idx === vIdx));
+
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const scatter = (1 - ggY) * 0.14;
+    const pitchJitter = 1 + (Math.random() - 0.5) * scatter;
+    const durSec = Number(ggSize?.value || 140) / 1000;
+
+    const osc = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(vowel.baseHz * pitchJitter, now);
+
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(vowel.formantHz * (0.9 + Math.random() * 0.2), now);
+    filter.Q.value = 3.5;
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.28, now + durSec * 0.35);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + durSec + 0.02);
+
+    if (ggCanvas) {
+      ggParticles.push({
+        x: Math.max(8, Math.min(ggCanvas.width - 8, ggX * ggCanvas.width + (Math.random() - 0.5) * 90)),
+        y: Math.max(8, Math.min(ggCanvas.height - 8, ggY * ggCanvas.height + (Math.random() - 0.5) * 70)),
+        r: 3 + Math.random() * 5,
+        color: Math.random() > 0.5 ? "#52e5b2" : "#e69d45",
+        life: 1.0
+      });
+      if (ggParticles.length > 28) ggParticles.shift();
+      drawGrainPad();
+    }
+
+    if (ggStatus) {
+      ggStatus.textContent = `Grain [${vowel.name}] ${(vowel.baseHz * pitchJitter).toFixed(1)} Hz · Formant ${vowel.formantHz} Hz · ${Math.round(durSec * 1000)} ms`;
+    }
+  }
+
+  function updatePadFromPointer(e) {
+    if (!ggCanvas) return;
+    const rect = ggCanvas.getBoundingClientRect();
+    ggX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    ggY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    emitGrain();
+  }
+
+  if (ggCanvas) {
+    ggCanvas.addEventListener("pointerdown", (e) => {
+      ggDragging = true;
+      updatePadFromPointer(e);
+    });
+    ggCanvas.addEventListener("pointermove", (e) => {
+      if (ggDragging) updatePadFromPointer(e);
+    });
+    window.addEventListener("pointerup", () => {
+      ggDragging = false;
+    });
+  }
+
+  function stopGrainCloud() {
+    if (ggTimer !== null) {
+      window.clearInterval(ggTimer);
+      ggTimer = null;
+    }
+    if (ggToggleBtn) {
+      ggToggleBtn.textContent = "Start Grain Cloud";
+      ggToggleBtn.classList.remove("is-running");
+    }
+  }
+
+  if (ggToggleBtn) {
+    ggToggleBtn.addEventListener("click", () => {
+      if (ggTimer !== null) {
+        stopGrainCloud();
+        if (ggStatus) ggStatus.textContent = "Grain cloud stopped.";
+      } else {
+        ggToggleBtn.textContent = "Stop Grain Cloud";
+        ggToggleBtn.classList.add("is-running");
+        emitGrain();
+        ggTimer = window.setInterval(emitGrain, 165);
+      }
+    });
+  }
+
+  if (ggSize) {
+    syncRangeProgress(ggSize);
+    ggSize.addEventListener("input", () => {
+      ggSizeVal.textContent = ggSize.value;
+      syncRangeProgress(ggSize);
+    });
+  }
+
+  wireCopyButton("copy-draft-05-btn", "social-draft-05", "copy-feedback-05");
+  drawGrainPad();
 })();

@@ -326,6 +326,35 @@ body {
   text-decoration: none;
 }
 
+.vowel-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.vowel-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-code);
+  color: var(--text-muted);
+}
+
+.vowel-pill.is-active {
+  border-color: var(--accent-mint);
+  color: var(--accent-mint);
+  background: #14332a;
+  font-weight: 700;
+}
+
+#gg-xy-canvas {
+  cursor: crosshair;
+  touch-action: none;
+}
+
 .cover-frame {
   margin: 0;
   border-radius: var(--radius-sm);
