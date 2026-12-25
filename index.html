@@ -38,7 +38,8 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-08" aria-selected="true" tabindex="0">Issue #08 · PATCHBOARD-08</button>
+        <button type="button" role="tab" id="tab-btn-issue-09" aria-selected="true" tabindex="0">Issue #09 · XRONO-GLYPH</button>
+        <button type="button" role="tab" id="tab-btn-issue-08" aria-selected="false" tabindex="-1">Issue #08 · PATCHBOARD-08</button>
         <button type="button" role="tab" id="tab-btn-issue-07" aria-selected="false" tabindex="-1">Issue #07 · KARPLUS-LAB</button>
         <button type="button" role="tab" id="tab-btn-issue-06" aria-selected="false" tabindex="-1">Issue #06 · AETHER-LOOM</button>
         <button type="button" role="tab" id="tab-btn-issue-05" aria-selected="false" tabindex="-1">Issue #05 · GRAIN-GLYPH</button>
@@ -49,8 +50,84 @@
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #09 PANEL -->
+      <section id="panel-issue-09" role="tabpanel" aria-labelledby="tab-btn-issue-09">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #09 · December 25, 2026 · Hybrid CPU+GPU+QSV Pipeline</p>
+              <h2>Xrono-Glyph 09</h2>
+              <p class="hero-lead illuminated-copy">
+                Each circle is a cycle; each polygon is a rhythm. Inscribed Euclidean 3-, 5-, and 7-sided polygons spin above a matte-black FR-4 &amp; ENIG gold deck—rendered via Blender 5.3.1 Vulkan EEVEE concurrently with stereo Python DSP and encoded with Intel QuickSync (`h264_qsv`).
+              </p>
+              <ul class="meta-pills">
+                <li>Euclidean 3:5:7 Rhythm</li>
+                <li>Intel QSV Hardware Video</li>
+                <li>FR-4 / ENIG Gold GLB</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-25-issue-09/xrono_glyph.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-25-issue-09/cover.png">
+                <source src="drops/2026-12-25-issue-09/turntable.mp4" type="video/mp4">
+              </video>
+              <figcaption>Issue #09 Turntable — 72 frames @ 24fps, encoded with Intel QuickSync (`h264_qsv`).</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="xrono-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="xrono-heading">XRONO-GLYPH: Euclidean Polygon Polyrhythm Synth</h2>
+                <p class="panel-subtitle">Choose sides for the Mint, Amber, and Sky polygons. Each vertex crossing 12 o'clock fires a tuned Web Audio chime.</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <button type="button" id="xg-play-btn" class="btn btn-primary">Start Polyrhythm</button>
+              <div class="control-group">
+                <label for="xg-a">Mint Sides (<span id="xg-a-val">3</span>)</label>
+                <input type="range" id="xg-a" min="3" max="9" value="3">
+              </div>
+              <div class="control-group">
+                <label for="xg-b">Amber Sides (<span id="xg-b-val">5</span>)</label>
+                <input type="range" id="xg-b" min="3" max="9" value="5">
+              </div>
+              <div class="control-group">
+                <label for="xg-c">Sky Sides (<span id="xg-c-val">7</span>)</label>
+                <input type="range" id="xg-c" min="3" max="9" value="7">
+              </div>
+            </div>
+
+            <div class="janko-workspace">
+              <figure class="scope-frame">
+                <canvas id="xg-canvas" width="540" height="320" aria-label="Inscribed Euclidean polygon rhythm clock canvas"></canvas>
+                <figcaption>Concentric 3 : 5 : 7 rhythm wheel (constant-contrast hues).</figcaption>
+              </figure>
+
+              <div class="draft-box">
+                <label for="social-draft-09">Issue #09 Publish-Ready Copy (X)</label>
+                <textarea id="social-draft-09" readonly>Issue #09: Xrono-Glyph 09 — Euclidean 3:5:7 polygon rhythms over a matte-black FR-4 &amp; ENIG gold deck, rendered in Blender 5.3.1 + Intel QSV (h264_qsv).
+
+Play the circular polyrhythm &amp; grab the .glb:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-09-btn" class="btn">Copy Issue #09 Post</button>
+                  <span id="copy-feedback-09" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="xg-status" class="status-line" role="status" aria-live="polite">Ready. Press Start Polyrhythm to spin the inscribed Euclidean polygons.</p>
+          </section>
+        </div>
+      </section>
+
       <!-- ISSUE #08 PANEL -->
-      <section id="panel-issue-08" role="tabpanel" aria-labelledby="tab-btn-issue-08">
+      <section id="panel-issue-08" role="tabpanel" aria-labelledby="tab-btn-issue-08" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>

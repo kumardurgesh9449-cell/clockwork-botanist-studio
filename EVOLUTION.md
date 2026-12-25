@@ -46,3 +46,8 @@
 ## Issue #08 — 2026-12-25 ("Harmonic Patchboard 08" — Modular Skiff + Cross-Issue Mixer)
 - **What Shipped:** Procedural **Blender 5.3.1** Eurorack patchboard (`cover.png` + `patchboard.glb`) with Bézier mint/amber cables, plus **PATCHBOARD-08** interactive Web Audio mixer patching Cassette, Janko, and Karplus voices together with live glowing `<canvas>` patch cables.
 - **Note on Queued X Posts:** Issues #07 and #08 are live on GitHub Pages; X posting will retry cleanly once the `x.com` webview is responsive.
+
+## Issue #09 — 2026-12-25 ("Xrono-Glyph 09" — Euclidean Polygons + Hybrid QSV Pipeline)
+- **Live Analytics Observed:** Issue #06 (5s turntable video) reached **6 views**; #04 & #05 (`5`), #07 & #08 (`1` newest); GitHub `0` stars, bio/website verified clean.
+- **Signals Synthesized:** *XRONOS* (`r/synthdiy` / `r/R36S`), *Panel Designer* FR-4/ENIG (`r/synthdiy`), *Evenlab* (`HN #24`, 86 pts).
+- **What Shipped:** First drop rendered via `drops/blender_render_accel.py` (Vulkan GPU EEVEE + 8-thread CPU + concurrent Python stereo **3:5:7** WAV + **Intel QuickSync `h264_qsv`**), updated `README.md` listing all Issues #01–#09, and built **XRONO-GLYPH** interactive polygon polyrhythm synth.

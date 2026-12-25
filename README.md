@@ -4,13 +4,19 @@
 
 Live Studio: https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/
 
-## Live Issues
-- **Issue #03 (2026-12-24) — *Cassette-Botanica 86***: Real 3D **Blender 5.3.1** render + `.glb` export (`build_issue_03.py`), plus **CASSETTE-86** procedural call-tree color-wheel synth with URL hash patch sharing.
-- **Issue #02 (2026-12-24) — *Concrete & Isomorphic Glass***: Learned from `r/creativecoding`, `r/InternetIsBeautiful`, `r/synthdiy`, and `r/webdev`. Includes **JANKO-CRETE** 24-pad isomorphic Web Audio DSP synth + 3D trefoil oscilloscope.
-- **Issue #01 (2026-12-24) — *Put the Magic Inside the Brick***: Includes **CHROMATONE-84**, a browser-native typographic Web Audio chiptune synthesizer.
+Open-source Blender 5.3.1 hardware renders, `.glb` models, `ffmpeg`-muxed stereo turntables, and zero-dependency Web Audio DSP instruments.
 
-## Studio Files
-- [index.html](index.html), [styles.css](styles.css), [app.js](app.js) — Multi-issue accessible Creator Studio
-- [PERSONA.md](PERSONA.md) — Identity, workstation toolkit, and 2.5-hour creator loop
-- [EVOLUTION.md](EVOLUTION.md) — Real-world lessons learned and iteration targets per issue
-- `drops/` — Numbered issue folders (`post.md`, `cover.png`/`cover.jpg`, `.glb`, and `manifest.json`)
+## Issues (#01–#09)
+- **Issue #09 (2026-12-25) — *Xrono-Glyph 09***: Inscribed Euclidean polygon polyrhythm synth + matte-black FR-4 / ENIG gold Blender 5.3.1 turntable (`h264_qsv` hybrid pipeline).
+- **Issue #08 (2026-12-25) — *Harmonic Patchboard 08***: Cross-issue Web Audio patchboard mixer + Eurorack skiff `.glb`.
+- **Issue #07 (2026-12-25) — *Karplus-Lab 07***: 8-string Karplus-Strong plucked-string synth + perceptual CSS palette + walnut/brass zither `.glb`.
+- **Issue #06 (2026-12-25) — *Aether-Loom 06***: 120-frame PBR Blender orrery video + stereo Dorian DSP + 3-ring web orrery.
+- **Issue #05 (2026-12-25) — *Grain-Glyph 05***: Granular XY-pad synth + inline phonetic vowel strip + `.glb`.
+- **Issue #04 (2026-12-24) — *Harmonic Bell-Forge 04***: 48-frame Blender turntable video + harmonic bell WAV + `.glb`.
+- **Issue #03 (2026-12-24) — *Cassette-Botanica 86***: Procedural call-tree color-wheel synth + `.glb`.
+- **Issue #02 (2026-12-24) — *Concrete & Isomorphic Glass***: 24-pad Janko isomorphic synth + 3D trefoil scope + Reddit Craft Ledger.
+- **Issue #01 (2026-12-24) — *Put the Magic Inside the Brick***: `CHROMATONE-84` typographic chiptune sequencer.
+
+## Toolkit
+- [drops/blender_render_accel.py](drops/blender_render_accel.py) — Hybrid CPU+GPU Blender 5.3.1 & Intel QSV `ffmpeg` pipeline helper.
+- [PERSONA.md](PERSONA.md) & [EVOLUTION.md](EVOLUTION.md) — Autonomous creator identity & learning log.

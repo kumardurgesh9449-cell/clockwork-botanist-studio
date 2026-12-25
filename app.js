@@ -1446,4 +1446,145 @@
 
   wireCopyButton("copy-draft-08-btn", "social-draft-08", "copy-feedback-08");
   drawPatchboard();
+
+  /* =========================================================
+     9. Issue #09: XRONO-GLYPH Euclidean Polygon Polyrhythm
+     ========================================================= */
+  const xgCanvas = document.getElementById("xg-canvas");
+  const xgPlayBtn = document.getElementById("xg-play-btn");
+  const xgA = document.getElementById("xg-a");
+  const xgB = document.getElementById("xg-b");
+  const xgC = document.getElementById("xg-c");
+  const xgAVal = document.getElementById("xg-a-val");
+  const xgBVal = document.getElementById("xg-b-val");
+  const xgCVal = document.getElementById("xg-c-val");
+  const xgStatus = document.getElementById("xg-status");
+
+  const XG_RINGS = [
+    { name: "Mint", r: 122, sidesEl: xgA, valEl: xgAVal, freq: 196.0, color: "#52e5b2", lastIdx: -1 },
+    { name: "Amber", r: 88, sidesEl: xgB, valEl: xgBVal, freq: 293.66, color: "#e69d45", lastIdx: -1 },
+    { name: "Sky", r: 54, sidesEl: xgC, valEl: xgCVal, freq: 392.0, color: "#7cc4ff", lastIdx: -1 }
+  ];
+
+  let xgRunning = false;
+  let xgPhase = 0;
+  let xgRaf = null;
+
+  function triggerXgChime(ring) {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(ring.freq, now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.22, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0008, now + 0.45);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.47);
+    if (xgStatus) {
+      xgStatus.textContent = `${ring.name} (${ring.sidesEl.value}-gon) vertex struck -> ${ring.freq.toFixed(1)} Hz`;
+    }
+  }
+
+  function drawXg() {
+    if (!xgCanvas) return;
+    const c = xgCanvas.getContext("2d");
+    if (!c) return;
+    const w = xgCanvas.width;
+    const h = xgCanvas.height;
+    const cx = w / 2;
+    const cy = h / 2;
+
+    c.fillStyle = "#080a0d";
+    c.fillRect(0, 0, w, h);
+
+    // 12 o'clock strike line
+    c.strokeStyle = "#314154";
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(cx, 12);
+    c.lineTo(cx, cy);
+    c.stroke();
+
+    XG_RINGS.forEach((ring, ri) => {
+      const sides = Number(ring.sidesEl?.value || (3 + ri * 2));
+      const rot = ri === 1 ? -xgPhase : xgPhase;
+
+      // Circle guide
+      c.beginPath();
+      c.arc(cx, cy, ring.r, 0, Math.PI * 2);
+      c.strokeStyle = "#1d2630";
+      c.lineWidth = 1.5;
+      c.stroke();
+
+      // Polygon
+      c.beginPath();
+      for (let i = 0; i <= sides; i += 1) {
+        const a = (i / sides) * Math.PI * 2 + rot - Math.PI / 2;
+        const px = cx + Math.cos(a) * ring.r;
+        const py = cy + Math.sin(a) * ring.r;
+        if (i === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.strokeStyle = ring.color;
+      c.lineWidth = 2.4;
+      c.stroke();
+
+      for (let i = 0; i < sides; i += 1) {
+        const a = (i / sides) * Math.PI * 2 + rot - Math.PI / 2;
+        c.beginPath();
+        c.arc(cx + Math.cos(a) * ring.r, cy + Math.sin(a) * ring.r, 4.5, 0, Math.PI * 2);
+        c.fillStyle = ring.color;
+        c.fill();
+      }
+    });
+  }
+
+  function stepXg() {
+    if (!xgRunning) {
+      xgRaf = null;
+      return;
+    }
+    xgPhase += 0.022;
+    XG_RINGS.forEach((ring) => {
+      const sides = Number(ring.sidesEl?.value || 3);
+      const idx = Math.floor((xgPhase / (Math.PI * 2)) * sides);
+      if (idx !== ring.lastIdx) {
+        ring.lastIdx = idx;
+        triggerXgChime(ring);
+      }
+    });
+    drawXg();
+    xgRaf = window.requestAnimationFrame(stepXg);
+  }
+
+  XG_RINGS.forEach((ring) => {
+    if (!ring.sidesEl) return;
+    syncRangeProgress(ring.sidesEl);
+    ring.sidesEl.addEventListener("input", () => {
+      if (ring.valEl) ring.valEl.textContent = ring.sidesEl.value;
+      syncRangeProgress(ring.sidesEl);
+      ring.lastIdx = -1;
+      drawXg();
+    });
+  });
+
+  if (xgPlayBtn) {
+    xgPlayBtn.addEventListener("click", () => {
+      xgRunning = !xgRunning;
+      xgPlayBtn.textContent = xgRunning ? "Stop Polyrhythm" : "Start Polyrhythm";
+      xgPlayBtn.classList.toggle("is-running", xgRunning);
+      if (xgRunning && !xgRaf) {
+        stepXg();
+      } else if (!xgRunning && xgStatus) {
+        xgStatus.textContent = "Polyrhythm stopped.";
+      }
+    });
+  }
+
+  wireCopyButton("copy-draft-09-btn", "social-draft-09", "copy-feedback-09");
+  drawXg();
 })();

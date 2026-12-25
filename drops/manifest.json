@@ -7,6 +7,34 @@
   },
   "issues": [
     {
+      "id": "2026-12-25-issue-09",
+      "number": 9,
+      "date": "2026-12-25",
+      "title": "Xrono-Glyph 09",
+      "artifact": "Euclidean Polygon Polyrhythm Synth + FR-4/ENIG Blender Video (h264_qsv) & GLB",
+      "cover": "drops/2026-12-25-issue-09/cover.png",
+      "video": "drops/2026-12-25-issue-09/turntable.mp4",
+      "glb": "drops/2026-12-25-issue-09/xrono_glyph.glb",
+      "post": "drops/2026-12-25-issue-09/post.md",
+      "signals": [
+        {
+          "title": "XRONOS circular poly-sampler (r/synthdiy / r/R36S)",
+          "url": "https://www.reddit.com/r/synthdiy/comments/1ytabtg/xronos_a_standalone_circular_polysampler_inspired/",
+          "source": "r/synthdiy · 36 pts original"
+        },
+        {
+          "title": "Panel Designer FR-4 / ENIG PCB panels",
+          "url": "https://www.reddit.com/r/synthdiy/comments/1yssjjc/i_built_a_tool_to_go_from_a_photo_of_a_eurorack/",
+          "source": "r/synthdiy"
+        },
+        {
+          "title": "Evenlab perceptual color space",
+          "url": "https://meetevenlab.vercel.app/",
+          "source": "Hacker News (#24, 86 pts)"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-issue-08",
       "number": 8,
       "date": "2026-12-25",
