@@ -1299,4 +1299,151 @@
   wireCopyButton("copy-draft-07-btn", "social-draft-07", "copy-feedback-07");
   renderKpPalette(kpBaseHue);
   drawKpStrings();
+
+  /* =========================================================
+     8. Issue #08: PATCHBOARD-08 Master Cross-Issue Mixer
+     ========================================================= */
+  const pbCanvas = document.getElementById("pb-canvas");
+  const pbPlayBtn = document.getElementById("pb-play-btn");
+  const pbCutoff = document.getElementById("pb-cutoff");
+  const pbCutoffVal = document.getElementById("pb-cutoff-val");
+  const pbStatus = document.getElementById("pb-status");
+
+  const pbCables = [
+    { id: "pb-cable-cassette", label: "Cassette", x: 96, color: "#52e5b2", active: true, freq: 196.0 },
+    { id: "pb-cable-janko", label: "Janko", x: 270, color: "#e69d45", active: true, freq: 261.63 },
+    { id: "pb-cable-karplus", label: "Karplus", x: 444, color: "#ffd166", active: false, freq: 329.63 }
+  ];
+
+  let pbTimer = null;
+  let pbStep = 0;
+
+  function drawPatchboard() {
+    if (!pbCanvas) return;
+    const c = pbCanvas.getContext("2d");
+    if (!c) return;
+    const w = pbCanvas.width;
+    const h = pbCanvas.height;
+
+    c.fillStyle = "#080a0d";
+    c.fillRect(0, 0, w, h);
+
+    // Master bus jack at bottom center
+    const mx = w / 2;
+    const my = h - 46;
+
+    // Draw cables
+    pbCables.forEach((cab, idx) => {
+      const sy = 56;
+      if (cab.active) {
+        c.beginPath();
+        c.moveTo(cab.x, sy);
+        c.bezierCurveTo(cab.x, sy + 95, mx, my - 95, mx, my);
+        c.strokeStyle = cab.color;
+        c.lineWidth = 5;
+        c.stroke();
+      }
+      // Source jack
+      c.beginPath();
+      c.arc(cab.x, sy, 14, 0, Math.PI * 2);
+      c.fillStyle = cab.active ? cab.color : "#232a33";
+      c.fill();
+      c.strokeStyle = "#d9a252";
+      c.lineWidth = 2;
+      c.stroke();
+
+      c.fillStyle = "#f2efe9";
+      c.font = "12px monospace";
+      c.textAlign = "center";
+      c.fillText(cab.label, cab.x, sy - 22);
+    });
+
+    // Master jack
+    c.beginPath();
+    c.arc(mx, my, 18, 0, Math.PI * 2);
+    c.fillStyle = "#1a212a";
+    c.fill();
+    c.strokeStyle = "#52e5b2";
+    c.lineWidth = 3;
+    c.stroke();
+    c.fillStyle = "#52e5b2";
+    c.font = "12px monospace";
+    c.textAlign = "center";
+    c.fillText("MASTER BUS", mx, my + 32);
+  }
+
+  function tickPatchboard() {
+    const active = pbCables.filter((cab) => cab.active);
+    if (!active.length) {
+      if (pbStatus) pbStatus.textContent = "No patch cables active—toggle a source to hear output.";
+      return;
+    }
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = Number(pbCutoff?.value || 1800);
+    filter.connect(ctx.destination);
+
+    const ratios = [1, 1.25, 1.5, 1.125];
+    const r = ratios[pbStep % ratios.length];
+    active.forEach((cab) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = cab.label === "Cassette" ? "triangle" : (cab.label === "Janko" ? "sine" : "sawtooth");
+      osc.frequency.setValueAtTime(cab.freq * r, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.14 / active.length, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+      osc.connect(g);
+      g.connect(filter);
+      osc.start(now);
+      osc.stop(now + 0.44);
+    });
+
+    if (pbStatus) {
+      pbStatus.textContent = `Master step ${pbStep + 1}: routed [${active.map((a) => a.label).join(" + ")}] @ ${pbCutoff.value} Hz`;
+    }
+    pbStep += 1;
+  }
+
+  pbCables.forEach((cab) => {
+    const btn = document.getElementById(cab.id);
+    if (!btn) return;
+    btn.classList.toggle("is-running", cab.active);
+    btn.addEventListener("click", () => {
+      cab.active = !cab.active;
+      btn.setAttribute("aria-pressed", String(cab.active));
+      btn.classList.toggle("is-running", cab.active);
+      drawPatchboard();
+    });
+  });
+
+  if (pbPlayBtn) {
+    pbPlayBtn.addEventListener("click", () => {
+      if (pbTimer !== null) {
+        window.clearInterval(pbTimer);
+        pbTimer = null;
+        pbPlayBtn.textContent = "Start Master Loop";
+        pbPlayBtn.classList.remove("is-running");
+        if (pbStatus) pbStatus.textContent = "Master loop stopped.";
+      } else {
+        pbPlayBtn.textContent = "Stop Master Loop";
+        pbPlayBtn.classList.add("is-running");
+        tickPatchboard();
+        pbTimer = window.setInterval(tickPatchboard, 480);
+      }
+    });
+  }
+
+  if (pbCutoff) {
+    syncRangeProgress(pbCutoff);
+    pbCutoff.addEventListener("input", () => {
+      pbCutoffVal.textContent = pbCutoff.value;
+      syncRangeProgress(pbCutoff);
+    });
+  }
+
+  wireCopyButton("copy-draft-08-btn", "social-draft-08", "copy-feedback-08");
+  drawPatchboard();
 })();

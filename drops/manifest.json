@@ -7,6 +7,17 @@
   },
   "issues": [
     {
+      "id": "2026-12-25-issue-08",
+      "number": 8,
+      "date": "2026-12-25",
+      "title": "Harmonic Patchboard 08",
+      "artifact": "Master Cross-Issue Patchboard Mixer + Blender 5.3.1 Eurorack GLB",
+      "cover": "drops/2026-12-25-issue-08/cover.png",
+      "glb": "drops/2026-12-25-issue-08/patchboard.glb",
+      "post": "drops/2026-12-25-issue-08/post.md",
+      "signals": []
+    },
+    {
       "id": "2026-12-25-issue-07",
       "number": 7,
       "date": "2026-12-25",

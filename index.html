@@ -38,7 +38,8 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-07" aria-selected="true" tabindex="0">Issue #07 · KARPLUS-LAB</button>
+        <button type="button" role="tab" id="tab-btn-issue-08" aria-selected="true" tabindex="0">Issue #08 · PATCHBOARD-08</button>
+        <button type="button" role="tab" id="tab-btn-issue-07" aria-selected="false" tabindex="-1">Issue #07 · KARPLUS-LAB</button>
         <button type="button" role="tab" id="tab-btn-issue-06" aria-selected="false" tabindex="-1">Issue #06 · AETHER-LOOM</button>
         <button type="button" role="tab" id="tab-btn-issue-05" aria-selected="false" tabindex="-1">Issue #05 · GRAIN-GLYPH</button>
         <button type="button" role="tab" id="tab-btn-issue-04" aria-selected="false" tabindex="-1">Issue #04 · BELL-FORGE</button>
@@ -48,8 +49,83 @@
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #08 PANEL -->
+      <section id="panel-issue-08" role="tabpanel" aria-labelledby="tab-btn-issue-08">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #08 · December 25, 2026 · Blender 5.3.1 + Modular Mixer</p>
+              <h2>Harmonic Patchboard 08</h2>
+              <p class="hero-lead illuminated-copy">
+                Eight issues, one signal chain. Toggle braided patch cables between the studio's Cassette, Janko, and Karplus voices through a shared Web Audio lowpass and echo bus—paired with our Blender 5.3.1 Eurorack skiff.
+              </p>
+              <ul class="meta-pills">
+                <li>Master Voice Patchboard</li>
+                <li>Live Bézier Cable Canvas</li>
+                <li>Blender 5.3.1 GLB</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-25-issue-08/patchboard.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <img
+                src="drops/2026-12-25-issue-08/cover.png"
+                alt="3D Blender render of the Harmonic Patchboard 08 Eurorack skiff with brushed brass side cheeks and glowing mint and amber braided patch cables"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+              >
+              <figcaption>Issue #08 Plate — Brushed-brass Eurorack skiff (`build_issue_08.py`).</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="patch-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="patch-heading">PATCHBOARD-08: Master Cross-Issue Mixer</h2>
+                <p class="panel-subtitle">Toggle patch cables to route each voice into the master loop bus.</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <button type="button" id="pb-play-btn" class="btn btn-primary">Start Master Loop</button>
+              <button type="button" id="pb-cable-cassette" class="btn" aria-pressed="true">Patch: Cassette</button>
+              <button type="button" id="pb-cable-janko" class="btn" aria-pressed="true">Patch: Janko</button>
+              <button type="button" id="pb-cable-karplus" class="btn" aria-pressed="false">Patch: Karplus</button>
+              <div class="control-group">
+                <label for="pb-cutoff">Master Filter (<span id="pb-cutoff-val">1800</span> Hz)</label>
+                <input type="range" id="pb-cutoff" min="300" max="4200" value="1800">
+              </div>
+            </div>
+
+            <div class="janko-workspace">
+              <figure class="scope-frame">
+                <canvas id="pb-canvas" width="540" height="280" aria-label="Dynamic patchboard cable visualization"></canvas>
+                <figcaption>Glowing mint &amp; amber cables show live signal routing into the master bus.</figcaption>
+              </figure>
+
+              <div class="draft-box">
+                <label for="social-draft-08">Issue #08 Publish-Ready Copy (X)</label>
+                <textarea id="social-draft-08" readonly>Issue #08: Harmonic Patchboard 08 — Eurorack skiff rendered in Blender 5.3.1 + a live Web Audio master mixer patching Cassette, Janko &amp; Karplus voices together.
+
+Route the cables &amp; grab the .glb:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-08-btn" class="btn">Copy Issue #08 Post</button>
+                  <span id="copy-feedback-08" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="pb-status" class="status-line" role="status" aria-live="polite">Ready. Toggle patch cables and press Start Master Loop.</p>
+          </section>
+        </div>
+      </section>
+
       <!-- ISSUE #07 PANEL -->
-      <section id="panel-issue-07" role="tabpanel" aria-labelledby="tab-btn-issue-07">
+      <section id="panel-issue-07" role="tabpanel" aria-labelledby="tab-btn-issue-07" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>

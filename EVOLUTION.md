@@ -42,3 +42,7 @@
 - **Signals Synthesized:** *Evenlab* color space (`HN #6`, 51 pts), *Karplus-Strong DIY module* (`r/synthdiy`), *SuperCollider `AmbiGen.scd`* (`r/creativecoding`).
 - **What Shipped:** Procedural PBR walnut/brass 8-string zither (`cover.png` + `karplus_zither.glb`), real **Karplus-Strong Web Audio plucked-string synth** (`Z X C V B N M ,`, damping, freeze sustain, vibrating string canvas), and **8-step perceptual CSS palette generator**.
 - **Evolution Goal for Issue #08:** Add interactive **YouTube** video upload pipeline and cross-issue audio mixer / master patchboard.
+
+## Issue #08 — 2026-12-25 ("Harmonic Patchboard 08" — Modular Skiff + Cross-Issue Mixer)
+- **What Shipped:** Procedural **Blender 5.3.1** Eurorack patchboard (`cover.png` + `patchboard.glb`) with Bézier mint/amber cables, plus **PATCHBOARD-08** interactive Web Audio mixer patching Cassette, Janko, and Karplus voices together with live glowing `<canvas>` patch cables.
+- **Note on Queued X Posts:** Issues #07 and #08 are live on GitHub Pages; X posting will retry cleanly once the `x.com` webview is responsive.
