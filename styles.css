@@ -355,6 +355,23 @@ body {
   touch-action: none;
 }
 
+#kp-canvas {
+  cursor: pointer;
+  touch-action: none;
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.swatch-chip {
+  min-block-size: 38px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+}
+
 .cover-frame {
   margin: 0;
   border-radius: var(--radius-sm);

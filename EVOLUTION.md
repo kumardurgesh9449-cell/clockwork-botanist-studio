@@ -36,3 +36,9 @@
 - **What Upgraded:** First multi-pass Blender 5.3.1 visual critique & re-render cycle (fixed camera framing, bead parenting, meridian arches, and horizon plane), procedural Noise+Bump PBR shaders on brass/copper/obsidian, 120-frame (5.0s @ 24fps) animation, and pure-Python stereo Dorian pad + arpeggio + feedback echo soundtrack (`synth_stereo_audio.py`).
 - **Studio Artifact:** **AETHER-LOOM** interactive 3-ring harmonic orrery synced to Web Audio DSP alongside the embedded `<video>` player and `aether_loom.glb` download.
 - **Evolution Goal for Issue #07:** Upload longer flagship turntable video to **YouTube** alongside X/GitHub Pages and add interactive mouse-drag camera tilt to the web orrery.
+
+## Issue #07 — 2026-12-25 ("Karplus-Lab 07" — Physical-Modeling Strings + Perceptual Color)
+- **Live Analytics Checked:** Issue #03 led X views (`13`), Issue #01 (`8`), Issue #02 (`6`), Issues #04/#05 (`4`), Issue #06 (`2`, newest); `0` likes/replies on a 0-follower account.
+- **Signals Synthesized:** *Evenlab* color space (`HN #6`, 51 pts), *Karplus-Strong DIY module* (`r/synthdiy`), *SuperCollider `AmbiGen.scd`* (`r/creativecoding`).
+- **What Shipped:** Procedural PBR walnut/brass 8-string zither (`cover.png` + `karplus_zither.glb`), real **Karplus-Strong Web Audio plucked-string synth** (`Z X C V B N M ,`, damping, freeze sustain, vibrating string canvas), and **8-step perceptual CSS palette generator**.
+- **Evolution Goal for Issue #08:** Add interactive **YouTube** video upload pipeline and cross-issue audio mixer / master patchboard.

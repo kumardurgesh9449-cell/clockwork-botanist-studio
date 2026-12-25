@@ -1113,4 +1113,190 @@
 
   wireCopyButton("copy-draft-06-btn", "social-draft-06", "copy-feedback-06");
   drawLoom();
+
+  /* =========================================================
+     7. Issue #07: KARPLUS-LAB Plucked-String Synth & Palette
+     ========================================================= */
+  const kpCanvas = document.getElementById("kp-canvas");
+  const kpStrumBtn = document.getElementById("kp-strum-btn");
+  const kpFreezeBtn = document.getElementById("kp-freeze-btn");
+  const kpDamp = document.getElementById("kp-damp");
+  const kpDampVal = document.getElementById("kp-damp-val");
+  const kpSwatches = document.getElementById("kp-swatches");
+  const kpCopyPalBtn = document.getElementById("kp-copy-pal-btn");
+  const kpStatus = document.getElementById("kp-status");
+
+  const KP_STRINGS = [
+    { key: "z", note: "C3", freq: 130.81, amp: 0 },
+    { key: "x", note: "D3", freq: 146.83, amp: 0 },
+    { key: "c", note: "E3", freq: 164.81, amp: 0 },
+    { key: "v", note: "G3", freq: 196.00, amp: 0 },
+    { key: "b", note: "A3", freq: 220.00, amp: 0 },
+    { key: "n", note: "C4", freq: 261.63, amp: 0 },
+    { key: "m", note: "D4", freq: 293.66, amp: 0 },
+    { key: ",", note: "E4", freq: 329.63, amp: 0 }
+  ];
+
+  let kpFreeze = false;
+  let kpBaseHue = 158;
+  let kpLastCssPalette = "";
+
+  function renderKpPalette(baseHue) {
+    if (!kpSwatches) return;
+    const chips = [];
+    const lines = [":root {"];
+    for (let i = 0; i < 8; i += 1) {
+      const hue = (baseHue + i * 18) % 360;
+      const light = 30 + i * 7;
+      const color = `hsl(${Math.round(hue)} 68% ${light}%)`;
+      const chip = document.createElement("div");
+      chip.className = "swatch-chip";
+      chip.style.backgroundColor = color;
+      chip.title = color;
+      chips.push(chip);
+      lines.push(`  --kp-tone-${i + 1}: ${color};`);
+    }
+    lines.push("}");
+    kpLastCssPalette = lines.join("\n");
+    kpSwatches.replaceChildren(...chips);
+  }
+
+  function synthKarplusBuffer(ctx, freq, durSec, damp) {
+    const sr = ctx.sampleRate;
+    const n = Math.floor(sr * durSec);
+    const buf = ctx.createBuffer(1, n, sr);
+    const out = buf.getChannelData(0);
+    const delayLen = Math.max(2, Math.round(sr / freq));
+    const ring = new Float32Array(delayLen);
+    for (let i = 0; i < delayLen; i += 1) {
+      ring[i] = (Math.random() * 2 - 1) * 0.85;
+    }
+    const feedback = kpFreeze ? 0.999 : (0.992 - damp * 0.012);
+    let idx = 0;
+    for (let i = 0; i < n; i += 1) {
+      const a = ring[idx];
+      const b = ring[(idx + 1) % delayLen];
+      const filtered = (a + b) * 0.5 * feedback;
+      out[i] = a;
+      ring[idx] = filtered;
+      idx = (idx + 1) % delayLen;
+    }
+    return buf;
+  }
+
+  function pluckKpString(i) {
+    const s = KP_STRINGS[i];
+    if (!s) return;
+    const ctx = getAudioContext();
+    const damp = Number(kpDamp?.value || 48) / 100;
+    const dur = kpFreeze ? 3.2 : 1.8;
+    const src = ctx.createBufferSource();
+    src.buffer = synthKarplusBuffer(ctx, s.freq, dur, damp);
+    const g = ctx.createGain();
+    g.gain.value = 0.55;
+    src.connect(g);
+    g.connect(ctx.destination);
+    src.start();
+
+    s.amp = 1.0;
+    kpBaseHue = 140 + i * 24;
+    renderKpPalette(kpBaseHue);
+    drawKpStrings();
+    if (kpStatus) {
+      kpStatus.textContent = `Plucked ${s.note} (${s.freq.toFixed(1)} Hz) · Karplus-Strong · Damping ${damp.toFixed(2)}${kpFreeze ? " · FREEZE" : ""}`;
+    }
+  }
+
+  function drawKpStrings() {
+    if (!kpCanvas) return;
+    const c = kpCanvas.getContext("2d");
+    if (!c) return;
+    const w = kpCanvas.width;
+    const h = kpCanvas.height;
+
+    c.fillStyle = "#080a0d";
+    c.fillRect(0, 0, w, h);
+
+    // Soundhole glow
+    c.beginPath();
+    c.arc(w / 2, h / 2, 54, 0, Math.PI * 2);
+    c.fillStyle = "#122b24";
+    c.fill();
+    c.strokeStyle = "#52e5b2";
+    c.lineWidth = 2;
+    c.stroke();
+
+    KP_STRINGS.forEach((s, i) => {
+      const y = 32 + i * ((h - 64) / 7);
+      const wave = s.amp * 12;
+      c.beginPath();
+      c.strokeStyle = s.amp > 0.2 ? "#52e5b2" : (i % 2 === 0 ? "#e69d45" : "#9ba6b2");
+      c.lineWidth = 2 + (1 - i / 10);
+      c.moveTo(28, y);
+      c.quadraticCurveTo(w / 2, y + (Math.random() > 0.5 ? wave : -wave), w - 28, y);
+      c.stroke();
+      c.fillStyle = "#b0b8c2";
+      c.font = "11px monospace";
+      c.fillText(`${s.note} (${s.key.toUpperCase()})`, 8, y + 4);
+      s.amp = Math.max(0, s.amp * 0.85);
+    });
+  }
+
+  if (kpCanvas) {
+    kpCanvas.addEventListener("pointerdown", (e) => {
+      const rect = kpCanvas.getBoundingClientRect();
+      const ny = (e.clientY - rect.top) / rect.height;
+      const idx = Math.max(0, Math.min(KP_STRINGS.length - 1, Math.floor(ny * KP_STRINGS.length)));
+      pluckKpString(idx);
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const p = document.getElementById("panel-issue-07");
+    if (!p || p.hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    const idx = KP_STRINGS.findIndex((s) => s.key === e.key.toLowerCase());
+    if (idx !== -1) pluckKpString(idx);
+  });
+
+  if (kpStrumBtn) {
+    kpStrumBtn.addEventListener("click", () => {
+      KP_STRINGS.forEach((_, i) => {
+        window.setTimeout(() => pluckKpString(i), i * 75);
+      });
+    });
+  }
+
+  if (kpFreezeBtn) {
+    kpFreezeBtn.addEventListener("click", () => {
+      kpFreeze = !kpFreeze;
+      kpFreezeBtn.setAttribute("aria-pressed", String(kpFreeze));
+      kpFreezeBtn.classList.toggle("is-running", kpFreeze);
+      if (kpStatus) kpStatus.textContent = kpFreeze ? "Freeze Sustain enabled." : "Freeze Sustain off.";
+    });
+  }
+
+  if (kpDamp) {
+    syncRangeProgress(kpDamp);
+    kpDamp.addEventListener("input", () => {
+      kpDampVal.textContent = (Number(kpDamp.value) / 100).toFixed(2);
+      syncRangeProgress(kpDamp);
+    });
+  }
+
+  if (kpCopyPalBtn) {
+    kpCopyPalBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(kpLastCssPalette);
+        if (kpStatus) kpStatus.textContent = "Copied 8-step perceptual CSS palette.";
+      } catch {
+        if (kpStatus) kpStatus.textContent = "Palette ready in memory.";
+      }
+    });
+  }
+
+  wireCopyButton("copy-draft-07-btn", "social-draft-07", "copy-feedback-07");
+  renderKpPalette(kpBaseHue);
+  drawKpStrings();
 })();

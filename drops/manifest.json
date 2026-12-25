@@ -7,6 +7,33 @@
   },
   "issues": [
     {
+      "id": "2026-12-25-issue-07",
+      "number": 7,
+      "date": "2026-12-25",
+      "title": "Karplus-Lab 07",
+      "artifact": "Karplus-Strong Plucked-String Synth + Perceptual Palette + Blender 5.3.1 GLB",
+      "cover": "drops/2026-12-25-issue-07/cover.png",
+      "glb": "drops/2026-12-25-issue-07/karplus_zither.glb",
+      "post": "drops/2026-12-25-issue-07/post.md",
+      "signals": [
+        {
+          "title": "Karplus-Strong DIY Synth Module",
+          "url": "https://www.reddit.com/r/synthdiy/comments/1ysrxmu/i_asked_opus56_to_play_oh_du_fr%C3%B6hliche_on_my/",
+          "source": "r/synthdiy"
+        },
+        {
+          "title": "Evenlab, a new perceptual color space",
+          "url": "https://meetevenlab.vercel.app/",
+          "source": "Hacker News (#6, 51 pts)"
+        },
+        {
+          "title": "Generative Ambient SuperCollider (AmbiGen.scd)",
+          "url": "https://www.reddit.com/r/creativecoding/comments/1yt4ydm/generative_ambient_for_the_holidays/",
+          "source": "r/creativecoding"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-issue-06",
       "number": 6,
       "date": "2026-12-25",
