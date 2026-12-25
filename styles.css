@@ -363,7 +363,8 @@ body {
   background: var(--bg-code);
 }
 
-.cover-frame img {
+.cover-frame img,
+.cover-frame video {
   display: block;
   width: 100%;
   height: auto;
