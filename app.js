@@ -1587,4 +1587,210 @@
 
   wireCopyButton("copy-draft-09-btn", "social-draft-09", "copy-feedback-09");
   drawXg();
+
+  /* =========================================================
+     10. Issue #10: FM-FOIL 10 WebGL Thin-Film Shader & FM Synth
+     ========================================================= */
+  const fmCanvas = document.getElementById("fm10-canvas");
+  const fmStrikeBtn = document.getElementById("fm10-strike-btn");
+  const fmDroneBtn = document.getElementById("fm10-drone-btn");
+  const fmCarrier = document.getElementById("fm10-carrier");
+  const fmCarrierVal = document.getElementById("fm10-carrier-val");
+  const fmStatus = document.getElementById("fm10-status");
+
+  let fmX = 0.42;
+  let fmY = 0.55;
+  let fmTime = 0;
+  let fmDroneNodes = null;
+
+  // Try real WebGL single-pass cosine-palette thin-film interference shader
+  let fmGl = null;
+  let fmUniforms = null;
+  if (fmCanvas) {
+    try {
+      fmGl = fmCanvas.getContext("webgl") || fmCanvas.getContext("experimental-webgl");
+      if (fmGl) {
+        const vSrc = `attribute vec2 a_pos; varying vec2 v_uv; void main(){ v_uv = a_pos * 0.5 + 0.5; gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+        const fSrc = `
+          precision mediump float;
+          varying vec2 v_uv;
+          uniform vec2 u_ptr;
+          uniform float u_time;
+          void main(){
+            vec2 p = v_uv - u_ptr;
+            float dist = length(p);
+            float wrinkle = 0.14 * sin(v_uv.x * 16.0 + u_time * 0.8) * cos(v_uv.y * 12.0 - u_time * 0.6);
+            float phase = dist * 2.2 + v_uv.x * 0.7 + v_uv.y * 0.4 + wrinkle;
+            vec3 foil = 0.5 + 0.5 * cos(6.28318 * (phase + vec3(0.0, 0.33, 0.67)));
+            float fresnel = smoothstep(0.1, 0.9, dist + 0.25);
+            vec3 base = vec3(0.05, 0.065, 0.08);
+            vec3 col = mix(base, foil, 0.45 + 0.45 * fresnel);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `;
+        const compile = (type, src) => {
+          const sh = fmGl.createShader(type);
+          fmGl.shaderSource(sh, src);
+          fmGl.compileShader(sh);
+          return sh;
+        };
+        const prog = fmGl.createProgram();
+        fmGl.attachShader(prog, compile(fmGl.VERTEX_SHADER, vSrc));
+        fmGl.attachShader(prog, compile(fmGl.FRAGMENT_SHADER, fSrc));
+        fmGl.linkProgram(prog);
+        fmGl.useProgram(prog);
+        const buf = fmGl.createBuffer();
+        fmGl.bindBuffer(fmGl.ARRAY_BUFFER, buf);
+        fmGl.bufferData(fmGl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), fmGl.STATIC_DRAW);
+        const loc = fmGl.getAttribLocation(prog, "a_pos");
+        fmGl.enableVertexAttribArray(loc);
+        fmGl.vertexAttribPointer(loc, 2, fmGl.FLOAT, false, 0, 0);
+        fmUniforms = {
+          ptr: fmGl.getUniformLocation(prog, "u_ptr"),
+          time: fmGl.getUniformLocation(prog, "u_time")
+        };
+      }
+    } catch {
+      fmGl = null;
+    }
+  }
+
+  function renderFmFoil() {
+    if (!fmCanvas) return;
+    if (fmGl && fmUniforms) {
+      fmGl.uniform2f(fmUniforms.ptr, fmX, 1.0 - fmY);
+      fmGl.uniform1f(fmUniforms.time, fmTime);
+      fmGl.drawArrays(fmGl.TRIANGLE_STRIP, 0, 4);
+      return;
+    }
+    const c = fmCanvas.getContext("2d");
+    if (!c) return;
+    const grad = c.createRadialGradient(fmX * fmCanvas.width, fmY * fmCanvas.height, 12, fmCanvas.width / 2, fmCanvas.height / 2, fmCanvas.width * 0.7);
+    grad.addColorStop(0, "#52e5b2");
+    grad.addColorStop(0.5, "#e69d45");
+    grad.addColorStop(1, "#13181e");
+    c.fillStyle = grad;
+    c.fillRect(0, 0, fmCanvas.width, fmCanvas.height);
+  }
+
+  function getFmParams() {
+    const carrierHz = Number(fmCarrier?.value || 262);
+    const ratio = +(0.5 + fmX * 5.5).toFixed(2);
+    const index = +(0.5 + (1 - fmY) * 10.5).toFixed(2);
+    return { carrierHz, ratio, modHz: carrierHz * ratio, index };
+  }
+
+  function strikeFmBell() {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const { carrierHz, ratio, modHz, index } = getFmParams();
+    const carrier = ctx.createOscillator();
+    const mod = ctx.createOscillator();
+    const modGain = ctx.createGain();
+    const outGain = ctx.createGain();
+
+    carrier.frequency.setValueAtTime(carrierHz, now);
+    mod.frequency.setValueAtTime(modHz, now);
+    modGain.gain.setValueAtTime(modHz * index * 0.35, now);
+    modGain.gain.exponentialRampToValueAtTime(1.0, now + 1.15);
+
+    outGain.gain.setValueAtTime(0.0001, now);
+    outGain.gain.linearRampToValueAtTime(0.28, now + 0.015);
+    outGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.25);
+
+    mod.connect(modGain);
+    modGain.connect(carrier.frequency);
+    carrier.connect(outGain);
+    outGain.connect(ctx.destination);
+
+    carrier.start(now);
+    mod.start(now);
+    carrier.stop(now + 1.28);
+    mod.stop(now + 1.28);
+
+    if (fmStatus) {
+      fmStatus.textContent = `FM Bell: Carrier ${carrierHz} Hz · Ratio ${ratio} · Index ${index} (${fmGl ? "WebGL" : "2D"} foil)`;
+    }
+  }
+
+  function stopFmDrone() {
+    if (!fmDroneNodes) return;
+    fmDroneNodes.carrier.stop();
+    fmDroneNodes.mod.stop();
+    fmDroneNodes = null;
+    if (fmDroneBtn) {
+      fmDroneBtn.setAttribute("aria-pressed", "false");
+      fmDroneBtn.classList.remove("is-running");
+    }
+  }
+
+  function toggleFmDrone() {
+    if (fmDroneNodes) {
+      stopFmDrone();
+      if (fmStatus) fmStatus.textContent = "FM drone stopped.";
+      return;
+    }
+    const ctx = getAudioContext();
+    const { carrierHz, ratio, modHz, index } = getFmParams();
+    const carrier = ctx.createOscillator();
+    const mod = ctx.createOscillator();
+    const modGain = ctx.createGain();
+    const outGain = ctx.createGain();
+
+    carrier.frequency.value = carrierHz;
+    mod.frequency.value = modHz;
+    modGain.gain.value = modHz * index * 0.25;
+    outGain.gain.value = 0.14;
+
+    mod.connect(modGain);
+    modGain.connect(carrier.frequency);
+    carrier.connect(outGain);
+    outGain.connect(ctx.destination);
+    carrier.start();
+    mod.start();
+
+    fmDroneNodes = { carrier, mod, modGain };
+    if (fmDroneBtn) {
+      fmDroneBtn.setAttribute("aria-pressed", "true");
+      fmDroneBtn.classList.add("is-running");
+    }
+    if (fmStatus) {
+      fmStatus.textContent = `FM Drone active: Carrier ${carrierHz} Hz · Ratio ${ratio} · Index ${index}`;
+    }
+  }
+
+  if (fmCanvas) {
+    const updateFromPtr = (e) => {
+      const rect = fmCanvas.getBoundingClientRect();
+      fmX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      fmY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      fmTime += 0.12;
+      renderFmFoil();
+      if (fmDroneNodes && sharedAudioCtx) {
+        const { carrierHz, ratio, modHz, index } = getFmParams();
+        fmDroneNodes.carrier.frequency.setValueAtTime(carrierHz, sharedAudioCtx.currentTime);
+        fmDroneNodes.mod.frequency.setValueAtTime(modHz, sharedAudioCtx.currentTime);
+        fmDroneNodes.modGain.gain.setValueAtTime(modHz * index * 0.25, sharedAudioCtx.currentTime);
+        if (fmStatus) fmStatus.textContent = `FM Drone: Carrier ${carrierHz} Hz · Ratio ${ratio} · Index ${index}`;
+      }
+    };
+    fmCanvas.addEventListener("pointermove", updateFromPtr);
+    fmCanvas.addEventListener("pointerdown", (e) => {
+      updateFromPtr(e);
+      strikeFmBell();
+    });
+  }
+
+  if (fmStrikeBtn) fmStrikeBtn.addEventListener("click", strikeFmBell);
+  if (fmDroneBtn) fmDroneBtn.addEventListener("click", toggleFmDrone);
+  if (fmCarrier) {
+    syncRangeProgress(fmCarrier);
+    fmCarrier.addEventListener("input", () => {
+      if (fmCarrierVal) fmCarrierVal.textContent = fmCarrier.value;
+      syncRangeProgress(fmCarrier);
+    });
+  }
+
+  wireCopyButton("copy-draft-10-btn", "social-draft-10", "copy-feedback-10");
+  renderFmFoil();
 })();

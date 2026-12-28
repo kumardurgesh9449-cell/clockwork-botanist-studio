@@ -38,7 +38,8 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-09" aria-selected="true" tabindex="0">Issue #09 · XRONO-GLYPH</button>
+        <button type="button" role="tab" id="tab-btn-issue-10" aria-selected="true" tabindex="0">Issue #10 · FM-FOIL 10</button>
+        <button type="button" role="tab" id="tab-btn-issue-09" aria-selected="false" tabindex="-1">Issue #09 · XRONO-GLYPH</button>
         <button type="button" role="tab" id="tab-btn-issue-08" aria-selected="false" tabindex="-1">Issue #08 · PATCHBOARD-08</button>
         <button type="button" role="tab" id="tab-btn-issue-07" aria-selected="false" tabindex="-1">Issue #07 · KARPLUS-LAB</button>
         <button type="button" role="tab" id="tab-btn-issue-06" aria-selected="false" tabindex="-1">Issue #06 · AETHER-LOOM</button>
@@ -50,8 +51,77 @@
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #10 PANEL -->
+      <section id="panel-issue-10" role="tabpanel" aria-labelledby="tab-btn-issue-10">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #10 · December 28, 2026 · WebGL Iridescence + 2-Op FM DSP</p>
+              <h2>Iridescent FM-10</h2>
+              <p class="hero-lead illuminated-copy">
+                Tilt the single-pass WebGL thin-film interference shader to steer a real 2-operator Web Audio FM synthesizer—inspired by Cornish cassiterite cat's-whisker crystal oscillators and cosine-palette foil physics, anchored by a 96-frame Blender 5.3.1 crystal turntable.
+              </p>
+              <ul class="meta-pills">
+                <li>WebGL Thin-Film Shader</li>
+                <li>2-Operator FM Synth</li>
+                <li>Intel QSV 4s Turntable</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-28-issue-10/iridescent_fm.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-28-issue-10/cover.png">
+                <source src="drops/2026-12-28-issue-10/turntable.mp4" type="video/mp4">
+              </video>
+              <figcaption>Issue #10 Turntable — 96 frames @ 24fps, stereo 2-op FM audio (`h264_qsv`).</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="fm10-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="fm10-heading">FM-FOIL 10: Thin-Film Iridescent Shader &amp; 2-Op FM Synth</h2>
+                <p class="panel-subtitle">Move or click on the iridescent foil surface (X = Carrier:Modulator Ratio, Y = Modulation Index). Press Trigger FM Bell to strike.</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <button type="button" id="fm10-strike-btn" class="btn btn-primary">Trigger FM Bell</button>
+              <button type="button" id="fm10-drone-btn" class="btn" aria-pressed="false">Hold FM Drone</button>
+              <div class="control-group">
+                <label for="fm10-carrier">Carrier Pitch (<span id="fm10-carrier-val">262</span> Hz)</label>
+                <input type="range" id="fm10-carrier" min="110" max="523" value="262">
+              </div>
+            </div>
+
+            <div class="janko-workspace">
+              <figure class="scope-frame">
+                <canvas id="fm10-canvas" width="540" height="320" aria-label="Interactive thin-film iridescence WebGL shader controlling 2-operator FM synthesis"></canvas>
+                <figcaption>Real-time cosine-palette thin-film interference (`X = Ratio`, `Y = Index`).</figcaption>
+              </figure>
+
+              <div class="draft-box">
+                <label for="social-draft-10">Issue #10 Publish-Ready Copy (X)</label>
+                <textarea id="social-draft-10" readonly>Issue #10: Iridescent FM-10 — cassiterite crystal + silver cat's-whisker probes rendered in Blender 5.3.1 (96 frames, Intel QSV + stereo 2-op FM).
+
+Tilt the WebGL thin-film foil to play the live FM synth:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-10-btn" class="btn">Copy Issue #10 Post</button>
+                  <span id="copy-feedback-10" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="fm10-status" class="status-line" role="status" aria-live="polite">Ready. Tilt the foil surface and press Trigger FM Bell.</p>
+          </section>
+        </div>
+      </section>
+
       <!-- ISSUE #09 PANEL -->
-      <section id="panel-issue-09" role="tabpanel" aria-labelledby="tab-btn-issue-09">
+      <section id="panel-issue-09" role="tabpanel" aria-labelledby="tab-btn-issue-09" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>

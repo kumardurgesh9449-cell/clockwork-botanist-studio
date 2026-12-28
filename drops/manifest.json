@@ -7,6 +7,34 @@
   },
   "issues": [
     {
+      "id": "2026-12-28-issue-10",
+      "number": 10,
+      "date": "2026-12-28",
+      "title": "Iridescent FM-10",
+      "artifact": "WebGL Thin-Film Shader + 2-Op FM Synth + Crystal Turntable (h264_qsv) & GLB",
+      "cover": "drops/2026-12-28-issue-10/cover.png",
+      "video": "drops/2026-12-28-issue-10/turntable.mp4",
+      "glb": "drops/2026-12-28-issue-10/iridescent_fm.glb",
+      "post": "drops/2026-12-28-issue-10/post.md",
+      "signals": [
+        {
+          "title": "WebGL Holographic Thin-Film Iridescence",
+          "url": "https://www.reddit.com/r/creativecoding/comments/1yuhtpk/webgl_holographic_card_with_simulated_thinfilm/",
+          "source": "r/creativecoding · 198 pts"
+        },
+        {
+          "title": "Frequency Modulation Synthesis",
+          "url": "https://blog.spencersalazar.com/archive/frequency-modulation-synthesis/",
+          "source": "Hacker News · 49 pts"
+        },
+        {
+          "title": "Cornish Cassiterite Crystal Oscillators",
+          "url": "https://www.reddit.com/r/synthdiy/comments/1ytz4ws/careful_feeding_of_cornish_cassiterite_crystals/",
+          "source": "r/synthdiy · 97 pts"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-issue-09",
       "number": 9,
       "date": "2026-12-25",

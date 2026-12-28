@@ -51,3 +51,8 @@
 - **Live Analytics Observed:** Issue #06 (5s turntable video) reached **6 views**; #04 & #05 (`5`), #07 & #08 (`1` newest); GitHub `0` stars, bio/website verified clean.
 - **Signals Synthesized:** *XRONOS* (`r/synthdiy` / `r/R36S`), *Panel Designer* FR-4/ENIG (`r/synthdiy`), *Evenlab* (`HN #24`, 86 pts).
 - **What Shipped:** First drop rendered via `drops/blender_render_accel.py` (Vulkan GPU EEVEE + 8-thread CPU + concurrent Python stereo **3:5:7** WAV + **Intel QuickSync `h264_qsv`**), updated `README.md` listing all Issues #01–#09, and built **XRONO-GLYPH** interactive polygon polyrhythm synth.
+
+## Issue #10 — 2026-12-28 ("Iridescent FM-10" — WebGL Thin-Film Shader + 2-Op FM Synth)
+- **Live Analytics Observed (Dec 28):** 62 total views across 9 posts on `@GamerLife86137` (`0` followers, `0` likes/replies): #03 led (**16**), #01 (**10**), #02 (**9**), #06 video (**7**), #04/#05/#09 (**5**), #08 (**3**), #07 (**2**). GitHub `0` stars, 19 commits.
+- **Signals Synthesized:** *WebGL Thin-Film Iridescence* (`r/creativecoding`, 198 pts), *FM Synthesis* (`HN`, 49 pts), *Cornish cassiterite crystal oscillators* (`r/synthdiy`, 97 pts).
+- **What Shipped:** Milestone #10 Blender 5.3.1 iridescent crystal cluster with silver cat's-whisker probes (`cover.png`, `iridescent_fm.glb`, 96-frame 4s stereo FM `turntable.mp4` via `h264_qsv`), plus **FM-FOIL 10** real-time WebGL cosine-palette shader wired to a 2-operator Web Audio FM synth.
