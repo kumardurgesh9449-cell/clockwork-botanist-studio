@@ -6,7 +6,8 @@ Live Studio: https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/
 
 Open-source Blender 5.3.1 hardware renders, `.glb` models, `ffmpeg`-muxed stereo turntables, and zero-dependency Web Audio DSP instruments.
 
-## Issues (#01–#10)
+## Issues (#01–#11)
+- **Issue #11 (2026-12-28) — *Optic-Iris 11***: Animated 12-blade mechanical brass/gunmetal iris aperture in Blender 5.3.1 (`h264_qsv`) + live Web Audio f-stop filter synth.
 - **Issue #10 (2026-12-28) — *Iridescent FM-10***: Single-pass WebGL thin-film interference shader + 2-op Web Audio FM synth + cassiterite crystal cat's-whisker Blender 5.3.1 turntable (`h264_qsv`).
 - **Issue #09 (2026-12-25) — *Xrono-Glyph 09***: Inscribed Euclidean polygon polyrhythm synth + matte-black FR-4 / ENIG gold Blender 5.3.1 turntable (`h264_qsv` hybrid pipeline).
 - **Issue #08 (2026-12-25) — *Harmonic Patchboard 08***: Cross-issue Web Audio patchboard mixer + Eurorack skiff `.glb`.

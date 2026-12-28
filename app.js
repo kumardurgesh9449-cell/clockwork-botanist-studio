@@ -1793,4 +1793,151 @@
 
   wireCopyButton("copy-draft-10-btn", "social-draft-10", "copy-feedback-10");
   renderFmFoil();
+
+  /* =========================================================
+     11. Issue #11: OPTIC-IRIS 11 Mechanical Aperture Synth
+     ========================================================= */
+  const irisCanvas = document.getElementById("iris-canvas");
+  const irisDroneBtn = document.getElementById("iris-drone-btn");
+  const irisBreathBtn = document.getElementById("iris-breath-btn");
+  const irisOpen = document.getElementById("iris-open");
+  const irisFstop = document.getElementById("iris-fstop");
+  const irisStatus = document.getElementById("iris-status");
+
+  let irisNodes = null;
+  let irisBreath = false;
+  let irisPhase = 0;
+  let irisRaf = null;
+
+  function drawIris(openVal) {
+    if (!irisCanvas) return;
+    const c = irisCanvas.getContext("2d");
+    if (!c) return;
+    const w = irisCanvas.width;
+    const h = irisCanvas.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const outerR = 132;
+    const holeR = 16 + openVal * 82;
+
+    c.fillStyle = "#080a0d";
+    c.fillRect(0, 0, w, h);
+
+    // Glowing mint lens crystal underneath
+    const grad = c.createRadialGradient(cx, cy, 4, cx, cy, outerR);
+    grad.addColorStop(0, "#75ffcf");
+    grad.addColorStop(0.55, "#1f6b55");
+    grad.addColorStop(1, "#080a0d");
+    c.beginPath();
+    c.arc(cx, cy, outerR, 0, Math.PI * 2);
+    c.fillStyle = grad;
+    c.fill();
+
+    // 12 overlapping diaphragm blades
+    const blades = 12;
+    for (let i = 0; i < blades; i += 1) {
+      const a = (i / blades) * Math.PI * 2;
+      c.save();
+      c.translate(cx, cy);
+      c.rotate(a);
+      c.beginPath();
+      c.moveTo(holeR, -12);
+      c.lineTo(outerR, -68);
+      c.lineTo(outerR, 68);
+      c.lineTo(holeR, 28);
+      c.closePath();
+      c.fillStyle = i % 4 === 0 ? "#8a622a" : "#242930";
+      c.fill();
+      c.strokeStyle = "#4b5563";
+      c.lineWidth = 1.2;
+      c.stroke();
+      c.restore();
+    }
+
+    // Outer brass bezel
+    c.beginPath();
+    c.arc(cx, cy, outerR, 0, Math.PI * 2);
+    c.strokeStyle = "#e69d45";
+    c.lineWidth = 5;
+    c.stroke();
+  }
+
+  function applyIrisAudio(openVal) {
+    const fstop = (16 / Math.pow(openVal * 1.15 + 0.12, 1.0)).toFixed(1);
+    const cutoff = Math.round(180 + openVal * 3400);
+    if (irisFstop) irisFstop.textContent = `f/${Math.min(16, Math.max(1.4, Number(fstop))).toFixed(1)}`;
+    if (irisNodes && sharedAudioCtx) {
+      irisNodes.filter.frequency.setValueAtTime(cutoff, sharedAudioCtx.currentTime);
+      if (irisStatus) {
+        irisStatus.textContent = `Aperture f/${Math.min(16, Math.max(1.4, Number(fstop))).toFixed(1)} · Filter ${cutoff} Hz`;
+      }
+    }
+    drawIris(openVal);
+  }
+
+  function stepIrisBreath() {
+    if (!irisBreath) {
+      irisRaf = null;
+      return;
+    }
+    irisPhase += 0.03;
+    const val = 0.5 + 0.44 * Math.sin(irisPhase);
+    if (irisOpen) irisOpen.value = String(Math.round(val * 100));
+    applyIrisAudio(val);
+    irisRaf = window.requestAnimationFrame(stepIrisBreath);
+  }
+
+  if (irisOpen) {
+    syncRangeProgress(irisOpen);
+    irisOpen.addEventListener("input", () => {
+      syncRangeProgress(irisOpen);
+      applyIrisAudio(Number(irisOpen.value) / 100);
+    });
+  }
+
+  if (irisDroneBtn) {
+    irisDroneBtn.addEventListener("click", () => {
+      if (irisNodes) {
+        irisNodes.oscs.forEach((o) => o.stop());
+        irisNodes = null;
+        irisDroneBtn.textContent = "Start Iris Drone";
+        irisDroneBtn.classList.remove("is-running");
+        if (irisStatus) irisStatus.textContent = "Iris drone stopped.";
+        return;
+      }
+      const ctx = getAudioContext();
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.Q.value = 3.0;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.14;
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      const oscs = [110, 165, 220].map((hz, i) => {
+        const o = ctx.createOscillator();
+        o.type = i === 0 ? "sawtooth" : "triangle";
+        o.frequency.value = hz;
+        o.connect(filter);
+        o.start();
+        return o;
+      });
+      irisNodes = { oscs, filter };
+      irisDroneBtn.textContent = "Stop Iris Drone";
+      irisDroneBtn.classList.add("is-running");
+      applyIrisAudio(Number(irisOpen?.value || 62) / 100);
+    });
+  }
+
+  if (irisBreathBtn) {
+    irisBreathBtn.addEventListener("click", () => {
+      irisBreath = !irisBreath;
+      irisBreathBtn.setAttribute("aria-pressed", String(irisBreath));
+      irisBreathBtn.classList.toggle("is-running", irisBreath);
+      if (irisBreath && !irisRaf) stepIrisBreath();
+    });
+  }
+
+  wireCopyButton("copy-draft-11-btn", "social-draft-11", "copy-feedback-11");
+  applyIrisAudio(Number(irisOpen?.value || 62) / 100);
 })();

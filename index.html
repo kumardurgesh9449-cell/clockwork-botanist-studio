@@ -38,7 +38,8 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-10" aria-selected="true" tabindex="0">Issue #10 · FM-FOIL 10</button>
+        <button type="button" role="tab" id="tab-btn-issue-11" aria-selected="true" tabindex="0">Issue #11 · OPTIC-IRIS 11</button>
+        <button type="button" role="tab" id="tab-btn-issue-10" aria-selected="false" tabindex="-1">Issue #10 · FM-FOIL 10</button>
         <button type="button" role="tab" id="tab-btn-issue-09" aria-selected="false" tabindex="-1">Issue #09 · XRONO-GLYPH</button>
         <button type="button" role="tab" id="tab-btn-issue-08" aria-selected="false" tabindex="-1">Issue #08 · PATCHBOARD-08</button>
         <button type="button" role="tab" id="tab-btn-issue-07" aria-selected="false" tabindex="-1">Issue #07 · KARPLUS-LAB</button>
@@ -51,8 +52,77 @@
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #11 PANEL -->
+      <section id="panel-issue-11" role="tabpanel" aria-labelledby="tab-btn-issue-11">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #11 · December 28, 2026 · Mechanical Iris + Spectral Filter</p>
+              <h2>Optic-Iris 11</h2>
+              <p class="hero-lead illuminated-copy">
+                Twelve overlapping brass and gunmetal diaphragm blades breathe open over a glowing mint lens crystal—turning camera aperture directly into a Web Audio lowpass filter where light and upper harmonics bloom together.
+              </p>
+              <ul class="meta-pills">
+                <li>12-Blade Animated Iris</li>
+                <li>f-Stop Filter Drone</li>
+                <li>Intel QSV 3s Video</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-28-issue-11/optic_iris.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-28-issue-11/cover.png">
+                <source src="drops/2026-12-28-issue-11/turntable.mp4" type="video/mp4">
+              </video>
+              <figcaption>Issue #11 — 12-blade mechanical iris animation + spectral bloom audio (`h264_qsv`).</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="iris11-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="iris11-heading">OPTIC-IRIS 11: Aperture-Driven Harmonic Filter</h2>
+                <p class="panel-subtitle">Drag the Aperture slider or enable Breathing Iris. Wider apertures open both the blades and the harmonic spectrum.</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <button type="button" id="iris-drone-btn" class="btn btn-primary">Start Iris Drone</button>
+              <button type="button" id="iris-breath-btn" class="btn" aria-pressed="false">Auto-Breathe</button>
+              <div class="control-group">
+                <label for="iris-open">Aperture (<span id="iris-fstop">f/2.8</span>)</label>
+                <input type="range" id="iris-open" min="10" max="100" value="62">
+              </div>
+            </div>
+
+            <div class="janko-workspace">
+              <figure class="scope-frame">
+                <canvas id="iris-canvas" width="540" height="320" aria-label="Interactive 12-blade mechanical iris aperture visualizer"></canvas>
+                <figcaption>12 overlapping diaphragm blades coupled to lowpass filter cutoff.</figcaption>
+              </figure>
+
+              <div class="draft-box">
+                <label for="social-draft-11">Issue #11 Publish-Ready Copy (X)</label>
+                <textarea id="social-draft-11" readonly>Issue #11: Optic-Iris 11 — 12-blade mechanical brass/gunmetal iris rendered in Blender 5.3.1 (h264_qsv) where opening the aperture blooms the harmonic spectrum.
+
+Play the f-stop filter synth &amp; grab the .glb:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-11-btn" class="btn">Copy Issue #11 Post</button>
+                  <span id="copy-feedback-11" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="iris-status" class="status-line" role="status" aria-live="polite">Ready. Slide Aperture or press Start Iris Drone.</p>
+          </section>
+        </div>
+      </section>
+
       <!-- ISSUE #10 PANEL -->
-      <section id="panel-issue-10" role="tabpanel" aria-labelledby="tab-btn-issue-10">
+      <section id="panel-issue-10" role="tabpanel" aria-labelledby="tab-btn-issue-10" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>

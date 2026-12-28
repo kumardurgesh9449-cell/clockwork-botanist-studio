@@ -7,6 +7,24 @@
   },
   "issues": [
     {
+      "id": "2026-12-28-issue-11",
+      "number": 11,
+      "date": "2026-12-28",
+      "title": "Optic-Iris 11",
+      "artifact": "12-Blade Mechanical Iris Aperture Filter Synth + Blender 5.3.1 Video (h264_qsv) & GLB",
+      "cover": "drops/2026-12-28-issue-11/cover.png",
+      "video": "drops/2026-12-28-issue-11/turntable.mp4",
+      "glb": "drops/2026-12-28-issue-11/optic_iris.glb",
+      "post": "drops/2026-12-28-issue-11/post.md",
+      "signals": [
+        {
+          "title": "Camera lens that works like the human eye",
+          "url": "https://www.youtube.com/watch?v=C0heNYbhG3s",
+          "source": "Hacker News · 153 pts"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-issue-10",
       "number": 10,
       "date": "2026-12-28",

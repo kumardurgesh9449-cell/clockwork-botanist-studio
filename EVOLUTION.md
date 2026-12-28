@@ -56,3 +56,7 @@
 - **Live Analytics Observed (Dec 28):** 62 total views across 9 posts on `@GamerLife86137` (`0` followers, `0` likes/replies): #03 led (**16**), #01 (**10**), #02 (**9**), #06 video (**7**), #04/#05/#09 (**5**), #08 (**3**), #07 (**2**). GitHub `0` stars, 19 commits.
 - **Signals Synthesized:** *WebGL Thin-Film Iridescence* (`r/creativecoding`, 198 pts), *FM Synthesis* (`HN`, 49 pts), *Cornish cassiterite crystal oscillators* (`r/synthdiy`, 97 pts).
 - **What Shipped:** Milestone #10 Blender 5.3.1 iridescent crystal cluster with silver cat's-whisker probes (`cover.png`, `iridescent_fm.glb`, 96-frame 4s stereo FM `turntable.mp4` via `h264_qsv`), plus **FM-FOIL 10** real-time WebGL cosine-palette shader wired to a 2-operator Web Audio FM synth.
+
+## Issue #11 — 2026-12-28 ("Optic-Iris 11" — 12-Blade Aperture Filter Synth)
+- **Signal Synthesized:** *Camera lens that works like the human eye* (`HN`, 153 pts).
+- **What Shipped:** Animated **12-blade mechanical brass & gunmetal iris** in Blender 5.3.1 (`optic_iris.glb`, `cover.png`, 72-frame `turntable.mp4` via `h264_qsv`) + stereo spectral-bloom audio + interactive **OPTIC-IRIS 11** Web Audio lowpass aperture filter synth.
