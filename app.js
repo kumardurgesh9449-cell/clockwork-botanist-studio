@@ -1940,4 +1940,178 @@
 
   wireCopyButton("copy-draft-11-btn", "social-draft-11", "copy-feedback-11");
   applyIrisAudio(Number(irisOpen?.value || 62) / 100);
+
+  /* =========================================================
+     12. Issue #12: WEASEL-FOLD 12 Wavefolder + Polygon Billiard
+     ========================================================= */
+  const wfCanvas = document.getElementById("wf-canvas");
+  const wfPlayBtn = document.getElementById("wf-play-btn");
+  const wfSides = document.getElementById("wf-sides");
+  const wfSidesVal = document.getElementById("wf-sides-val");
+  const wfFold = document.getElementById("wf-fold");
+  const wfFoldVal = document.getElementById("wf-fold-val");
+  const wfStatus = document.getElementById("wf-status");
+
+  const WF_NOTES = [146.83, 196.0, 220.0, 261.63, 293.66, 329.63, 392.0, 440.0];
+  let wfRunning = false;
+  let wfRaf = null;
+  let wfPos = { x: 0, y: 0 };
+  let wfVel = { x: 2.8, y: 1.9 };
+  const wfTrail = [];
+
+  function makeSineFoldCurve(drive) {
+    const samples = 256;
+    const curve = new Float32Array(samples);
+    for (let i = 0; i < samples; i += 1) {
+      const x = (i * 2) / (samples - 1) - 1;
+      curve[i] = Math.sin(drive * x);
+    }
+    return curve;
+  }
+
+  function strikeWeaselLpg(wallIdx) {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const freq = WF_NOTES[wallIdx % WF_NOTES.length];
+    const drive = Number(wfFold?.value || 38) / 10;
+
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+
+    const shaper = ctx.createWaveShaper();
+    shaper.curve = makeSineFoldCurve(drive);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(2800, now);
+    filter.frequency.exponentialRampToValueAtTime(240, now + 0.42);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.28, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.46);
+
+    osc.connect(shaper);
+    shaper.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.48);
+
+    if (wfStatus) {
+      wfStatus.textContent = `Wall ${wallIdx + 1} impact -> ${freq.toFixed(1)} Hz · Fold ${drive.toFixed(1)}x`;
+    }
+  }
+
+  function drawWf() {
+    if (!wfCanvas) return;
+    const c = wfCanvas.getContext("2d");
+    if (!c) return;
+    const w = wfCanvas.width;
+    const h = wfCanvas.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const r = 126;
+    const sides = Number(wfSides?.value || 6);
+
+    c.fillStyle = "#080a0d";
+    c.fillRect(0, 0, w, h);
+
+    // Polygon boundary
+    c.beginPath();
+    for (let i = 0; i <= sides; i += 1) {
+      const a = (i / sides) * Math.PI * 2 - Math.PI / 2;
+      const px = cx + Math.cos(a) * r;
+      const py = cy + Math.sin(a) * r;
+      if (i === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    c.strokeStyle = "#52e5b2";
+    c.lineWidth = 2.5;
+    c.stroke();
+
+    // Amber trail
+    if (wfTrail.length > 1) {
+      c.beginPath();
+      wfTrail.forEach((p, i) => {
+        if (i === 0) c.moveTo(cx + p.x, cy + p.y);
+        else c.lineTo(cx + p.x, cy + p.y);
+      });
+      c.strokeStyle = "#e69d45";
+      c.lineWidth = 1.8;
+      c.stroke();
+    }
+
+    // Active ball
+    c.beginPath();
+    c.arc(cx + wfPos.x, cy + wfPos.y, 6.5, 0, Math.PI * 2);
+    c.fillStyle = "#ffd166";
+    c.fill();
+  }
+
+  function stepWf() {
+    if (!wfRunning) {
+      wfRaf = null;
+      return;
+    }
+    const sides = Number(wfSides?.value || 6);
+    const apothem = 122 * Math.cos(Math.PI / sides);
+
+    wfPos.x += wfVel.x;
+    wfPos.y += wfVel.y;
+
+    for (let i = 0; i < sides; i += 1) {
+      const a = ((i + 0.5) / sides) * Math.PI * 2 - Math.PI / 2;
+      const nx = Math.cos(a);
+      const ny = Math.sin(a);
+      const dist = wfPos.x * nx + wfPos.y * ny;
+      if (dist > apothem) {
+        const dot = wfVel.x * nx + wfVel.y * ny;
+        wfVel.x -= 2 * dot * nx;
+        wfVel.y -= 2 * dot * ny;
+        wfPos.x -= (dist - apothem) * nx;
+        wfPos.y -= (dist - apothem) * ny;
+        strikeWeaselLpg(i);
+        break;
+      }
+    }
+
+    wfTrail.push({ x: wfPos.x, y: wfPos.y });
+    if (wfTrail.length > 90) wfTrail.shift();
+    drawWf();
+    wfRaf = window.requestAnimationFrame(stepWf);
+  }
+
+  if (wfPlayBtn) {
+    wfPlayBtn.addEventListener("click", () => {
+      wfRunning = !wfRunning;
+      wfPlayBtn.textContent = wfRunning ? "Stop Billiard" : "Start Billiard";
+      wfPlayBtn.classList.toggle("is-running", wfRunning);
+      if (wfRunning && !wfRaf) stepWf();
+      else if (!wfRunning && wfStatus) wfStatus.textContent = "Billiard stopped.";
+    });
+  }
+
+  if (wfSides) {
+    syncRangeProgress(wfSides);
+    wfSides.addEventListener("input", () => {
+      if (wfSidesVal) wfSidesVal.textContent = wfSides.value;
+      syncRangeProgress(wfSides);
+      wfTrail.length = 0;
+      wfPos = { x: 0, y: 0 };
+      drawWf();
+    });
+  }
+
+  if (wfFold) {
+    syncRangeProgress(wfFold);
+    wfFold.addEventListener("input", () => {
+      if (wfFoldVal) wfFoldVal.textContent = (Number(wfFold.value) / 10).toFixed(1);
+      syncRangeProgress(wfFold);
+    });
+  }
+
+  wireCopyButton("copy-draft-12-btn", "social-draft-12", "copy-feedback-12");
+  drawWf();
 })();

@@ -7,6 +7,29 @@
   },
   "issues": [
     {
+      "id": "2026-12-28-issue-12",
+      "number": 12,
+      "date": "2026-12-28",
+      "title": "Weasel-Fold 12",
+      "artifact": "West Coast Wavefolder + LPG + Polygon Billiard Synth + Blender Video (h264_qsv) & GLB",
+      "cover": "drops/2026-12-28-issue-12/cover.png",
+      "video": "drops/2026-12-28-issue-12/turntable.mp4",
+      "glb": "drops/2026-12-28-issue-12/weasel_fold.glb",
+      "post": "drops/2026-12-28-issue-12/post.md",
+      "signals": [
+        {
+          "title": "Last update on the WEASEL (West Coast standalone synth)",
+          "url": "https://www.reddit.com/r/synthdiy/comments/1yurk8r/last_update_on_the_weasel/",
+          "source": "r/synthdiy · 86 pts"
+        },
+        {
+          "title": "Periodic trajectories in regular shapes",
+          "url": "https://www.reddit.com/r/creativecoding/comments/1yv2o3x/periodic_trajectories_in_regular_shapes/",
+          "source": "r/creativecoding · 12 pts"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-issue-11",
       "number": 11,
       "date": "2026-12-28",

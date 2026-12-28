@@ -60,3 +60,8 @@
 ## Issue #11 — 2026-12-28 ("Optic-Iris 11" — 12-Blade Aperture Filter Synth)
 - **Signal Synthesized:** *Camera lens that works like the human eye* (`HN`, 153 pts).
 - **What Shipped:** Animated **12-blade mechanical brass & gunmetal iris** in Blender 5.3.1 (`optic_iris.glb`, `cover.png`, 72-frame `turntable.mp4` via `h264_qsv`) + stereo spectral-bloom audio + interactive **OPTIC-IRIS 11** Web Audio lowpass aperture filter synth.
+
+## Issue #12 — 2026-12-28 ("Weasel-Fold 12" — West Coast Wavefolder + Polygon Billiard)
+- **Live Analytics Checked:** Issues #10 & #11 at `2` views each (`0` likes/replies, `0` followers); GitHub `0` stars, 21 commits.
+- **Signals Synthesized:** *WEASEL* standalone West Coast synth (`r/synthdiy`, 86 pts), *Periodic trajectories in regular shapes* (`r/creativecoding`, 12 pts), *Game Boy FM radio cartridge* (`HN #9`, 32 pts).
+- **What Shipped:** Animated matte-black & walnut West Coast synth deck with 6 opposing amber slider waves (`weasel_fold.glb`, `cover.png`, 72-frame `turntable.mp4` via `h264_qsv`), pure-Python stereo sine-fold + LPG audio, and **WEASEL-FOLD 12** live Web Audio `WaveShaperNode` wavefolder driven by bouncing polygon billiard reflections.

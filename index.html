@@ -38,7 +38,8 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-11" aria-selected="true" tabindex="0">Issue #11 · OPTIC-IRIS 11</button>
+        <button type="button" role="tab" id="tab-btn-issue-12" aria-selected="true" tabindex="0">Issue #12 · WEASEL-FOLD 12</button>
+        <button type="button" role="tab" id="tab-btn-issue-11" aria-selected="false" tabindex="-1">Issue #11 · OPTIC-IRIS 11</button>
         <button type="button" role="tab" id="tab-btn-issue-10" aria-selected="false" tabindex="-1">Issue #10 · FM-FOIL 10</button>
         <button type="button" role="tab" id="tab-btn-issue-09" aria-selected="false" tabindex="-1">Issue #09 · XRONO-GLYPH</button>
         <button type="button" role="tab" id="tab-btn-issue-08" aria-selected="false" tabindex="-1">Issue #08 · PATCHBOARD-08</button>
@@ -52,8 +53,80 @@
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #12 PANEL -->
+      <section id="panel-issue-12" role="tabpanel" aria-labelledby="tab-btn-issue-12">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #12 · December 28, 2026 · West Coast Wavefolder + Polygon Billiard</p>
+              <h2>Weasel-Fold 12</h2>
+              <p class="hero-lead illuminated-copy">
+                Matte-black anodized steel, walnut cheeks, and six animated amber sliders drive a genuine West Coast sine-fold wavefolder and plucky Low-Pass Gate—triggered by a bouncing trajectory tracing periodic paths inside a regular polygon.
+              </p>
+              <ul class="meta-pills">
+                <li>WaveShaperNode Sine-Fold</li>
+                <li>Polygon Billiard Trigger</li>
+                <li>Intel QSV 3s Video</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-28-issue-12/weasel_fold.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-28-issue-12/cover.png">
+                <source src="drops/2026-12-28-issue-12/turntable.mp4" type="video/mp4">
+              </video>
+              <figcaption>Issue #12 — Animated West Coast skiff + stereo sine-fold LPG audio (`h264_qsv`).</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="wf12-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="wf12-heading">WEASEL-FOLD 12: Wavefolder + Polygon Billiard Synth</h2>
+                <p class="panel-subtitle">Each wall bounce inside the polygon strikes the Web Audio sine-fold WaveShaper &amp; Low-Pass Gate.</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <button type="button" id="wf-play-btn" class="btn btn-primary">Start Billiard</button>
+              <div class="control-group">
+                <label for="wf-sides">Polygon Sides (<span id="wf-sides-val">6</span>)</label>
+                <input type="range" id="wf-sides" min="5" max="8" value="6">
+              </div>
+              <div class="control-group">
+                <label for="wf-fold">Fold Drive (<span id="wf-fold-val">3.8</span>×)</label>
+                <input type="range" id="wf-fold" min="12" max="80" value="38">
+              </div>
+            </div>
+
+            <div class="janko-workspace">
+              <figure class="scope-frame">
+                <canvas id="wf-canvas" width="540" height="320" aria-label="Periodic billiard trajectory inside a regular polygon"></canvas>
+                <figcaption>Amber trail traces reflections; every wall impact fires the LPG pluck.</figcaption>
+              </figure>
+
+              <div class="draft-box">
+                <label for="social-draft-12">Issue #12 Publish-Ready Copy (X)</label>
+                <textarea id="social-draft-12" readonly>Issue #12: Weasel-Fold 12 — matte-black &amp; walnut West Coast synth with 6 animated amber sliders rendered in Blender 5.3.1 (h264_qsv) + stereo sine-fold LPG audio.
+
+Bounce trajectories in the web wavefolder &amp; grab the .glb:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-12-btn" class="btn">Copy Issue #12 Post</button>
+                  <span id="copy-feedback-12" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="wf-status" class="status-line" role="status" aria-live="polite">Ready. Press Start Billiard to launch the periodic wavefolder voice.</p>
+          </section>
+        </div>
+      </section>
+
       <!-- ISSUE #11 PANEL -->
-      <section id="panel-issue-11" role="tabpanel" aria-labelledby="tab-btn-issue-11">
+      <section id="panel-issue-11" role="tabpanel" aria-labelledby="tab-btn-issue-11" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>
