@@ -15,9 +15,9 @@
       const panel = panels.get(tab);
       if (panel) panel.hidden = !active;
     }
+    nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
     if (moveFocus) {
       nextTab.focus();
-      nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
   }
 
@@ -2114,4 +2114,255 @@
 
   wireCopyButton("copy-draft-12-btn", "social-draft-12", "copy-feedback-12");
   drawWf();
+
+  /* =========================================================
+     13. Issue #13: HALATION-800T Optical Film-Gate Light Table
+     ========================================================= */
+  const hlCanvas = document.getElementById("hl-canvas");
+  const hlPlayBtn = document.getElementById("hl-play-btn");
+  const hlResetBtn = document.getElementById("hl-reset-btn");
+  const hlBleed = document.getElementById("hl-bleed");
+  const hlBleedVal = document.getElementById("hl-bleed-val");
+  const hlTemp = document.getElementById("hl-temp");
+  const hlTempVal = document.getElementById("hl-temp-val");
+  const hlStatus = document.getElementById("hl-status");
+
+  const HL_SCALE = [164.81, 196.0, 220.0, 246.94, 277.18, 329.63, 392.0, 440.0, 493.88, 554.37];
+  const DEFAULT_HL_PINS = [
+    { x: 0.16, y: 0.62, r: 1.0, lastHit: -1 },
+    { x: 0.38, y: 0.34, r: 0.9, lastHit: -1 },
+    { x: 0.61, y: 0.50, r: 1.15, lastHit: -1 },
+    { x: 0.84, y: 0.28, r: 0.95, lastHit: -1 }
+  ];
+
+  let hlPins = DEFAULT_HL_PINS.map((p) => ({ ...p }));
+  let hlRunning = false;
+  let hlRaf = null;
+  let hlHead = 0.0;
+  let hlLastTick = -1;
+  let hlCycle = 0;
+
+  // Deterministic offscreen-style grain specks so the frame breathes without strobing
+  const HL_GRAIN = Array.from({ length: 160 }, (_, i) => ({
+    x: ((i * 73) % 540),
+    y: ((i * 137) % 320),
+    a: 0.04 + ((i * 19) % 10) * 0.008
+  }));
+
+  function makeWarmSatCurve(drive) {
+    const n = 256;
+    const curve = new Float32Array(n);
+    for (let i = 0; i < n; i += 1) {
+      const x = (i * 2) / (n - 1) - 1;
+      curve[i] = Math.tanh(drive * x);
+    }
+    return curve;
+  }
+
+  function triggerHalationPin(pin, bleed, tempNorm) {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const noteIdx = Math.min(HL_SCALE.length - 1, Math.floor((1 - pin.y) * HL_SCALE.length));
+    const hz = HL_SCALE[noteIdx];
+
+    const osc = ctx.createOscillator();
+    osc.type = tempNorm > 0.6 ? "triangle" : "sine";
+    osc.frequency.setValueAtTime(hz, now);
+
+    const shaper = ctx.createWaveShaper();
+    shaper.curve = makeWarmSatCurve(1.1 + bleed * 2.1);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(650 + tempNorm * 2400, now);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.55 + bleed * 0.45);
+
+    osc.connect(shaper);
+    shaper.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 1.05);
+
+    if (hlStatus) {
+      const k = Math.round(2800 + tempNorm * 2800);
+      hlStatus.textContent = `Gate read pin @ ${Math.round(pin.x * 100)}% -> ${hz.toFixed(1)} Hz · Bleed ${Math.round(bleed * 100)}% · ${k}K`;
+    }
+  }
+
+  function triggerGateClick() {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(145, now);
+    osc.frequency.exponentialRampToValueAtTime(52, now + 0.03);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.035);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.04);
+  }
+
+  function drawHalation() {
+    if (!hlCanvas) return;
+    const c = hlCanvas.getContext("2d");
+    if (!c) return;
+    const w = hlCanvas.width;
+    const h = hlCanvas.height;
+    const bleed = Number(hlBleed?.value || 72) / 100;
+    const temp = Number(hlTemp?.value || 3200);
+    const tempNorm = (temp - 2800) / (5600 - 2800);
+
+    // CineStill 800T deep tungsten-vs-cyan night shadow base
+    const bg = c.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, tempNorm > 0.55 ? "#0b1721" : "#120c10");
+    bg.addColorStop(1, "#06090d");
+    c.fillStyle = bg;
+    c.fillRect(0, 0, w, h);
+
+    // Top & bottom 35mm sprocket holes framing the gate
+    c.fillStyle = "#1d242e";
+    for (let sx = 14; sx < w; sx += 34) {
+      c.fillRect(sx, 8, 18, 12);
+      c.fillRect(sx, h - 20, 18, 12);
+    }
+
+    // Subtle film emulsion grain
+    HL_GRAIN.forEach((g) => {
+      c.fillStyle = `rgba(255, 224, 190, ${g.a})`;
+      c.fillRect(g.x, g.y, 1.5, 1.5);
+    });
+
+    // Draw remjet-free red/orange halation bleed behind each tungsten pin
+    c.globalCompositeOperation = "lighter";
+    hlPins.forEach((p) => {
+      const px = p.x * w;
+      const py = p.y * h;
+      const haloR = (42 + bleed * 84) * p.r;
+      const coreR = 9 + p.r * 5;
+
+      // Outer crimson-red anti-halation scatter
+      const redGrad = c.createRadialGradient(px, py, coreR * 0.4, px, py, haloR);
+      redGrad.addColorStop(0, `rgba(255, ${Math.round(70 + tempNorm * 90)}, ${Math.round(28 + tempNorm * 140)}, ${0.42 + bleed * 0.32})`);
+      redGrad.addColorStop(0.42, `rgba(215, ${Math.round(38 + tempNorm * 75)}, ${Math.round(18 + tempNorm * 120)}, ${0.20 + bleed * 0.22})`);
+      redGrad.addColorStop(1, "rgba(180, 12, 8, 0)");
+      c.fillStyle = redGrad;
+      c.beginPath();
+      c.arc(px, py, haloR, 0, Math.PI * 2);
+      c.fill();
+
+      // Hot filament core (tungsten warm -> daylight crisp white-cyan)
+      const coreGrad = c.createRadialGradient(px, py, 1, px, py, coreR * 1.9);
+      coreGrad.addColorStop(0, "#fff8e8");
+      coreGrad.addColorStop(0.5, tempNorm > 0.5 ? "rgba(140, 232, 255, 0.9)" : "rgba(255, 196, 108, 0.92)");
+      coreGrad.addColorStop(1, "rgba(255, 110, 48, 0)");
+      c.fillStyle = coreGrad;
+      c.beginPath();
+      c.arc(px, py, coreR * 1.9, 0, Math.PI * 2);
+      c.fill();
+    });
+    c.globalCompositeOperation = "source-over";
+
+    // Optical sound-strip playhead line
+    const hx = hlHead * w;
+    c.strokeStyle = "rgba(82, 229, 178, 0.85)";
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(hx, 24);
+    c.lineTo(hx, h - 24);
+    c.stroke();
+  }
+
+  function stepHalation() {
+    if (!hlRunning) {
+      hlRaf = null;
+      return;
+    }
+    const prev = hlHead;
+    hlHead += 0.0055;
+    if (hlHead >= 1.0) {
+      hlHead = 0.0;
+      hlCycle += 1;
+      hlLastTick = -1;
+    }
+
+    const tick = Math.floor(hlHead * 12);
+    if (tick !== hlLastTick) {
+      hlLastTick = tick;
+      triggerGateClick();
+    }
+
+    const bleed = Number(hlBleed?.value || 72) / 100;
+    const tempNorm = (Number(hlTemp?.value || 3200) - 2800) / (5600 - 2800);
+    hlPins.forEach((p) => {
+      if (p.x >= prev && p.x < hlHead && p.lastHit !== hlCycle) {
+        p.lastHit = hlCycle;
+        triggerHalationPin(p, bleed, tempNorm);
+      }
+    });
+
+    drawHalation();
+    hlRaf = window.requestAnimationFrame(stepHalation);
+  }
+
+  if (hlCanvas) {
+    hlCanvas.addEventListener("pointerdown", (e) => {
+      const rect = hlCanvas.getBoundingClientRect();
+      const x = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
+      const y = Math.max(0.12, Math.min(0.88, (e.clientY - rect.top) / rect.height));
+      if (hlPins.length >= 8) hlPins.shift();
+      const pin = { x, y, r: 0.9 + Math.random() * 0.35, lastHit: -1 };
+      hlPins.push(pin);
+      const bleed = Number(hlBleed?.value || 72) / 100;
+      const tempNorm = (Number(hlTemp?.value || 3200) - 2800) / (5600 - 2800);
+      triggerHalationPin(pin, bleed, tempNorm);
+      drawHalation();
+    });
+  }
+
+  if (hlPlayBtn) {
+    hlPlayBtn.addEventListener("click", () => {
+      hlRunning = !hlRunning;
+      hlPlayBtn.textContent = hlRunning ? "Stop Optical Gate" : "Start Optical Gate";
+      hlPlayBtn.classList.toggle("is-running", hlRunning);
+      if (hlRunning && !hlRaf) stepHalation();
+      else if (!hlRunning && hlStatus) hlStatus.textContent = "Optical gate paused.";
+    });
+  }
+
+  if (hlResetBtn) {
+    hlResetBtn.addEventListener("click", () => {
+      hlPins = DEFAULT_HL_PINS.map((p) => ({ ...p }));
+      drawHalation();
+      if (hlStatus) hlStatus.textContent = "Reset to 4 default tungsten pins.";
+    });
+  }
+
+  if (hlBleed) {
+    syncRangeProgress(hlBleed);
+    hlBleed.addEventListener("input", () => {
+      if (hlBleedVal) hlBleedVal.textContent = hlBleed.value;
+      syncRangeProgress(hlBleed);
+      drawHalation();
+    });
+  }
+
+  if (hlTemp) {
+    syncRangeProgress(hlTemp);
+    hlTemp.addEventListener("input", () => {
+      if (hlTempVal) hlTempVal.textContent = hlTemp.value;
+      syncRangeProgress(hlTemp);
+      drawHalation();
+    });
+  }
+
+  wireCopyButton("copy-draft-13-btn", "social-draft-13", "copy-feedback-13");
+  drawHalation();
 })();

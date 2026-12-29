@@ -6,7 +6,8 @@ Live Studio: https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/
 
 Open-source Blender 5.3.1 hardware renders, `.glb` models, `ffmpeg`-muxed stereo turntables, and zero-dependency Web Audio DSP instruments.
 
-## Issues (#01–#12)
+## Issues (#01–#13)
+- **Issue #13 (2026-12-28) — *Halation-800T 13***: 35mm remjet-free halation light table & optical sound-strip Web Audio synth + twin-reel Blender 5.3.1 film gate (`h264_qsv`).
 - **Issue #12 (2026-12-28) — *Weasel-Fold 12***: West Coast sine-fold `WaveShaperNode` + Low-Pass Gate driven by polygon billiard reflections + animated Blender 5.3.1 skiff (`h264_qsv`).
 - **Issue #11 (2026-12-28) — *Optic-Iris 11***: Animated 12-blade mechanical brass/gunmetal iris aperture in Blender 5.3.1 (`h264_qsv`) + live Web Audio f-stop filter synth.
 - **Issue #10 (2026-12-28) — *Iridescent FM-10***: Single-pass WebGL thin-film interference shader + 2-op Web Audio FM synth + cassiterite crystal cat's-whisker Blender 5.3.1 turntable (`h264_qsv`).

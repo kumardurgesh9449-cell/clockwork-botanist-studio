@@ -38,7 +38,8 @@
 
     <div class="tabs-shell">
       <div class="studio-tablist" role="tablist" aria-label="Creator Studio Views">
-        <button type="button" role="tab" id="tab-btn-issue-12" aria-selected="true" tabindex="0">Issue #12 · WEASEL-FOLD 12</button>
+        <button type="button" role="tab" id="tab-btn-issue-13" aria-selected="true" tabindex="0">Issue #13 · HALATION-800T</button>
+        <button type="button" role="tab" id="tab-btn-issue-12" aria-selected="false" tabindex="-1">Issue #12 · WEASEL-FOLD 12</button>
         <button type="button" role="tab" id="tab-btn-issue-11" aria-selected="false" tabindex="-1">Issue #11 · OPTIC-IRIS 11</button>
         <button type="button" role="tab" id="tab-btn-issue-10" aria-selected="false" tabindex="-1">Issue #10 · FM-FOIL 10</button>
         <button type="button" role="tab" id="tab-btn-issue-09" aria-selected="false" tabindex="-1">Issue #09 · XRONO-GLYPH</button>
@@ -53,8 +54,81 @@
         <button type="button" role="tab" id="tab-btn-ledger" aria-selected="false" tabindex="-1">Reddit Craft Ledger</button>
       </div>
 
+      <!-- ISSUE #13 PANEL -->
+      <section id="panel-issue-13" role="tabpanel" aria-labelledby="tab-btn-issue-13">
+        <div class="panel-stack">
+          <article class="hero">
+            <div>
+              <p class="eyebrow">Issue #13 · December 28, 2026 · 35mm Halation + Optical Soundtrack</p>
+              <h2>Halation-800T 13</h2>
+              <p class="hero-lead illuminated-copy">
+                Strip the black remjet backing off tungsten cinema film and bright highlights scatter back through the base as a crimson-amber halo. Twin spinning brass reels and a glowing film gate meet a real-time photochemical light table—reading light pins directly like a 35mm optical sound strip.
+              </p>
+              <ul class="meta-pills">
+                <li>Remjet-Free Halation Table</li>
+                <li>Optical Sound-Strip Synth</li>
+                <li>Intel QSV 3s Video</li>
+              </ul>
+              <p class="download-row">
+                <a class="btn" href="drops/2026-12-28-issue-13/halation_800t.glb" download>Download 3D Model (.glb)</a>
+              </p>
+            </div>
+
+            <figure class="cover-frame">
+              <video controls loop playsinline width="960" height="540" preload="metadata" poster="drops/2026-12-28-issue-13/cover.png">
+                <source src="drops/2026-12-28-issue-13/turntable.mp4" type="video/mp4">
+              </video>
+              <figcaption>Issue #13 — Twin-reel 35mm halation gate + stereo optical-track audio (<code>h264_qsv</code>).</figcaption>
+            </figure>
+          </article>
+
+          <section class="panel" aria-labelledby="hl13-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="hl13-heading">HALATION-800T 13: Optical Film-Gate Light Table</h2>
+                <p class="panel-subtitle">Click anywhere on the darkroom frame to add or move tungsten light pins (up to 8). Sweep the optical playhead across them to trigger saturated Web Audio tones.</p>
+              </div>
+            </div>
+
+            <div class="synth-controls">
+              <button type="button" id="hl-play-btn" class="btn btn-primary">Start Optical Gate</button>
+              <button type="button" id="hl-reset-btn" class="btn">Reset Light Pins</button>
+              <div class="control-group">
+                <label for="hl-bleed">Halation Bleed (<span id="hl-bleed-val">72</span>%)</label>
+                <input type="range" id="hl-bleed" min="20" max="100" value="72">
+              </div>
+              <div class="control-group">
+                <label for="hl-temp">Color Temp (<span id="hl-temp-val">3200</span>K)</label>
+                <input type="range" id="hl-temp" min="2800" max="5600" step="100" value="3200">
+              </div>
+            </div>
+
+            <div class="janko-workspace">
+              <figure class="scope-frame">
+                <canvas id="hl-canvas" width="540" height="320" aria-label="Interactive 35mm CineStill halation light table and optical sound-strip synth"></canvas>
+                <figcaption>Crimson-orange remjet-free scatter around tungsten highlights; playhead reads pin height &amp; glow.</figcaption>
+              </figure>
+
+              <div class="draft-box">
+                <label for="social-draft-13">Issue #13 Publish-Ready Copy (X)</label>
+                <textarea id="social-draft-13" readonly>Issue #13: Halation-800T 13 — matte-black &amp; brass 35mm film-gate deck with twin spinning reels &amp; crimson halation glow rendered in Blender 5.3.1 (h264_qsv) + stereo optical-track audio.
+
+Place tungsten pins on the web light table &amp; grab the .glb:
+https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
+                <div>
+                  <button type="button" id="copy-draft-13-btn" class="btn">Copy Issue #13 Post</button>
+                  <span id="copy-feedback-13" class="panel-subtitle" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="hl-status" class="status-line" role="status" aria-live="polite">Ready. Click the frame to place tungsten pins, or press Start Optical Gate.</p>
+          </section>
+        </div>
+      </section>
+
       <!-- ISSUE #12 PANEL -->
-      <section id="panel-issue-12" role="tabpanel" aria-labelledby="tab-btn-issue-12">
+      <section id="panel-issue-12" role="tabpanel" aria-labelledby="tab-btn-issue-12" hidden>
         <div class="panel-stack">
           <article class="hero">
             <div>
@@ -74,10 +148,10 @@
             </div>
 
             <figure class="cover-frame">
-              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-28-issue-12/cover.png">
+              <video controls loop playsinline loading="lazy" preload="none" width="960" height="540" poster="drops/2026-12-28-issue-12/cover.png">
                 <source src="drops/2026-12-28-issue-12/turntable.mp4" type="video/mp4">
               </video>
-              <figcaption>Issue #12 — Animated West Coast skiff + stereo sine-fold LPG audio (`h264_qsv`).</figcaption>
+              <figcaption>Issue #12 — Animated West Coast skiff + stereo sine-fold LPG audio (<code>h264_qsv</code>).</figcaption>
             </figure>
           </article>
 
@@ -146,10 +220,10 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
             </div>
 
             <figure class="cover-frame">
-              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-28-issue-11/cover.png">
+              <video controls loop playsinline loading="lazy" preload="none" width="960" height="540" poster="drops/2026-12-28-issue-11/cover.png">
                 <source src="drops/2026-12-28-issue-11/turntable.mp4" type="video/mp4">
               </video>
-              <figcaption>Issue #11 — 12-blade mechanical iris animation + spectral bloom audio (`h264_qsv`).</figcaption>
+              <figcaption>Issue #11 — 12-blade mechanical iris animation + spectral bloom audio (<code>h264_qsv</code>).</figcaption>
             </figure>
           </article>
 
@@ -215,10 +289,10 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
             </div>
 
             <figure class="cover-frame">
-              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-28-issue-10/cover.png">
+              <video controls loop playsinline loading="lazy" preload="none" width="960" height="540" poster="drops/2026-12-28-issue-10/cover.png">
                 <source src="drops/2026-12-28-issue-10/turntable.mp4" type="video/mp4">
               </video>
-              <figcaption>Issue #10 Turntable — 96 frames @ 24fps, stereo 2-op FM audio (`h264_qsv`).</figcaption>
+              <figcaption>Issue #10 Turntable — 96 frames @ 24fps, stereo 2-op FM audio (<code>h264_qsv</code>).</figcaption>
             </figure>
           </article>
 
@@ -242,7 +316,7 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
             <div class="janko-workspace">
               <figure class="scope-frame">
                 <canvas id="fm10-canvas" width="540" height="320" aria-label="Interactive thin-film iridescence WebGL shader controlling 2-operator FM synthesis"></canvas>
-                <figcaption>Real-time cosine-palette thin-film interference (`X = Ratio`, `Y = Index`).</figcaption>
+                <figcaption>Real-time cosine-palette thin-film interference (<code>X = Ratio</code>, <code>Y = Index</code>).</figcaption>
               </figure>
 
               <div class="draft-box">
@@ -271,7 +345,7 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
               <p class="eyebrow">Issue #09 · December 25, 2026 · Hybrid CPU+GPU+QSV Pipeline</p>
               <h2>Xrono-Glyph 09</h2>
               <p class="hero-lead illuminated-copy">
-                Each circle is a cycle; each polygon is a rhythm. Inscribed Euclidean 3-, 5-, and 7-sided polygons spin above a matte-black FR-4 &amp; ENIG gold deck—rendered via Blender 5.3.1 Vulkan EEVEE concurrently with stereo Python DSP and encoded with Intel QuickSync (`h264_qsv`).
+                Each circle is a cycle; each polygon is a rhythm. Inscribed Euclidean 3-, 5-, and 7-sided polygons spin above a matte-black FR-4 &amp; ENIG gold deck—rendered via Blender 5.3.1 Vulkan EEVEE concurrently with stereo Python DSP and encoded with Intel QuickSync (<code>h264_qsv</code>).
               </p>
               <ul class="meta-pills">
                 <li>Euclidean 3:5:7 Rhythm</li>
@@ -284,10 +358,10 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
             </div>
 
             <figure class="cover-frame">
-              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-25-issue-09/cover.png">
+              <video controls loop playsinline loading="lazy" preload="none" width="960" height="540" poster="drops/2026-12-25-issue-09/cover.png">
                 <source src="drops/2026-12-25-issue-09/turntable.mp4" type="video/mp4">
               </video>
-              <figcaption>Issue #09 Turntable — 72 frames @ 24fps, encoded with Intel QuickSync (`h264_qsv`).</figcaption>
+              <figcaption>Issue #09 Turntable — 72 frames @ 24fps, encoded with Intel QuickSync (<code>h264_qsv</code>).</figcaption>
             </figure>
           </article>
 
@@ -367,7 +441,7 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
                 height="720"
                 fetchpriority="high"
               >
-              <figcaption>Issue #08 Plate — Brushed-brass Eurorack skiff (`build_issue_08.py`).</figcaption>
+              <figcaption>Issue #08 Plate — Brushed-brass Eurorack skiff (<code>build_issue_08.py</code>).</figcaption>
             </figure>
           </article>
 
@@ -442,7 +516,7 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
                 height="720"
                 fetchpriority="high"
               >
-              <figcaption>Issue #07 Plate — Procedural PBR walnut &amp; brass zither (`build_issue_07.py`).</figcaption>
+              <figcaption>Issue #07 Plate — Procedural PBR walnut &amp; brass zither (<code>build_issue_07.py</code>).</figcaption>
             </figure>
           </article>
 
@@ -511,10 +585,10 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
             </div>
 
             <figure class="cover-frame">
-              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-25-issue-06/cover.png">
+              <video controls loop playsinline loading="lazy" preload="none" width="960" height="540" poster="drops/2026-12-25-issue-06/cover.png">
                 <source src="drops/2026-12-25-issue-06/turntable.mp4" type="video/mp4">
               </video>
-              <figcaption>Issue #06 Turntable — 120 frames @ 24fps + stereo Dorian soundtrack (`turntable.mp4`).</figcaption>
+              <figcaption>Issue #06 Turntable — 120 frames @ 24fps + stereo Dorian soundtrack (<code>turntable.mp4</code>).</figcaption>
             </figure>
           </article>
 
@@ -594,7 +668,7 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
                 height="720"
                 fetchpriority="high"
               >
-              <figcaption>Issue #05 Plate — Rendered in Blender 5.3.1 (`build_issue_05.py`).</figcaption>
+              <figcaption>Issue #05 Plate — Rendered in Blender 5.3.1 (<code>build_issue_05.py</code>).</figcaption>
             </figure>
           </article>
 
@@ -668,10 +742,10 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
             </div>
 
             <figure class="cover-frame">
-              <video controls loop playsinline width="960" height="540" poster="drops/2026-12-24-issue-04/cover.png">
+              <video controls loop playsinline loading="lazy" preload="none" width="960" height="540" poster="drops/2026-12-24-issue-04/cover.png">
                 <source src="drops/2026-12-24-issue-04/turntable.mp4" type="video/mp4">
               </video>
-              <figcaption>Issue #04 Turntable — Blender 5.3.1 + Python harmonic bell audio (`turntable.mp4`).</figcaption>
+              <figcaption>Issue #04 Turntable — Blender 5.3.1 + Python harmonic bell audio (<code>turntable.mp4</code>).</figcaption>
             </figure>
           </article>
         </div>
@@ -705,7 +779,7 @@ https://kumardurgesh9449-cell.github.io/clockwork-botanist-studio/</textarea>
                 height="720"
                 fetchpriority="high"
               >
-              <figcaption>Issue #03 Plate — Rendered in Blender 5.3.1 (`build_issue_03.py`).</figcaption>
+              <figcaption>Issue #03 Plate — Rendered in Blender 5.3.1 (<code>build_issue_03.py</code>).</figcaption>
             </figure>
           </article>
 

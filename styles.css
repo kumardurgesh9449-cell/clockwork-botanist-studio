@@ -48,7 +48,7 @@ body {
   accent-color: var(--accent-mint);
 }
 
-:where(body, header, main, footer, section, article, aside, div, pre, textarea, input, select, button, canvas) {
+:where(body, header, main, footer, section, article, aside, div, pre, textarea, input, select, button, canvas, a) {
   box-sizing: border-box;
 }
 
@@ -192,12 +192,28 @@ body {
   background: var(--bg-panel);
 }
 
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 .studio-tablist {
   display: flex;
   overflow-x: auto;
   gap: 0.35rem;
   border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 0.25rem;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .studio-tablist [role="tab"] {
@@ -211,6 +227,8 @@ body {
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.9rem;
+  white-space: nowrap;
+  scroll-snap-align: start;
   cursor: pointer;
 }
 
@@ -357,6 +375,11 @@ body {
 
 #kp-canvas {
   cursor: pointer;
+  touch-action: none;
+}
+
+#hl-canvas {
+  cursor: crosshair;
   touch-action: none;
 }
 

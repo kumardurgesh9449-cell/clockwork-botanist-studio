@@ -65,3 +65,13 @@
 - **Live Analytics Checked:** Issues #10 & #11 at `2` views each (`0` likes/replies, `0` followers); GitHub `0` stars, 21 commits.
 - **Signals Synthesized:** *WEASEL* standalone West Coast synth (`r/synthdiy`, 86 pts), *Periodic trajectories in regular shapes* (`r/creativecoding`, 12 pts), *Game Boy FM radio cartridge* (`HN #9`, 32 pts).
 - **What Shipped:** Animated matte-black & walnut West Coast synth deck with 6 opposing amber slider waves (`weasel_fold.glb`, `cover.png`, 72-frame `turntable.mp4` via `h264_qsv`), pure-Python stereo sine-fold + LPG audio, and **WEASEL-FOLD 12** live Web Audio `WaveShaperNode` wavefolder driven by bouncing polygon billiard reflections.
+
+## Issue #13 — 2026-12-28 ("Halation-800T 13" — 35mm Optical Light Table + Studio UI Audit)
+- **Signals Synthesized:** *CineStill 800T film halation* (`r/creativecoding`), *My Most Polished Christmas Present Runs on a 13-Year-Old Kindle* (`HN #9`, `fabian-kuebler.com`), *Tinyapps.org* (`HN #22`, 383 pts).
+- **UI Audit Fixes (caught via Obscura visual screenshot):**
+  - Fixed horizontal tab wrapping/clipping (`white-space: nowrap`, scroll snapping, and `scrollIntoView` on click).
+  - Added `a` to `:where(...){ box-sizing: border-box; }` so `.download-row a.btn` stays properly proportioned.
+  - Replaced all 12 literal markdown backticks in `index.html` captions/copy with proper `<code>` tags.
+  - Added `loading="lazy" preload="none"` to offscreen panel `<video>` elements (Issues #04, #06, #09, #10, #11, #12) per Modern Web Guidance; kept Issue #13 eager with `preload="metadata"`.
+- **What Shipped:** Twin-reel anodized 35mm cinema film-gate deck with crimson halation glow (`halation_800t.glb`, `cover.png`, 72-frame `turntable.mp4` via `h264_qsv`), pure-Python stereo optical-track audio (`tanh` tungsten chord + gate clicks + grain hiss), and **HALATION-800T 13** interactive darkroom light table reading clickable tungsten light pins directly like an optical sound strip.
+- **Note on Hub Window:** Built-in `webview_browser` was disconnected during this wakeup (`no active webview browser windows connected to Language Server`); local visual verification ran via Obscura, and X posting for Issue #13 is queued for when the Hub window is open.

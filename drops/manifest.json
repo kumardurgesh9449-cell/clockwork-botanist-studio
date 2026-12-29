@@ -7,6 +7,34 @@
   },
   "issues": [
     {
+      "id": "2026-12-28-issue-13",
+      "number": 13,
+      "date": "2026-12-28",
+      "title": "Halation-800T 13",
+      "artifact": "35mm Halation Light-Table Optical Synth + Twin-Reel Blender Video (h264_qsv) & GLB",
+      "cover": "drops/2026-12-28-issue-13/cover.png",
+      "video": "drops/2026-12-28-issue-13/turntable.mp4",
+      "glb": "drops/2026-12-28-issue-13/halation_800t.glb",
+      "post": "drops/2026-12-28-issue-13/post.md",
+      "signals": [
+        {
+          "title": "CineStill 800T WebGL film halation",
+          "url": "https://www.reddit.com/r/creativecoding/",
+          "source": "r/creativecoding"
+        },
+        {
+          "title": "My Most Polished Christmas Present Runs on a 13-Year-Old Kindle",
+          "url": "https://fabian-kuebler.com/posts/polished-christmas-present/",
+          "source": "Hacker News #9"
+        },
+        {
+          "title": "Tinyapps.org (<1.44MB software)",
+          "url": "https://tinyapps.org/",
+          "source": "Hacker News #22 · 383 pts"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-issue-12",
       "number": 12,
       "date": "2026-12-28",
